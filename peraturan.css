@@ -1,4 +1,4 @@
-/* Halaman peraturan (aturan, angka, wawancara, jebakan). Semua dibatasi ke .reg supaya tidak mengubah halaman form. */
+/* Halaman peraturan (aturan, angka, wawancara, jebakan, kamus). Semua dibatasi ke .reg supaya tidak mengubah halaman form. */
 .views .grp{font-size:13px;color:var(--muted);padding:8px 12px 2px;white-space:nowrap;align-self:center}
 @media(min-width:900px){.views .grp{align-self:stretch}.views .grp+a{margin-top:0}.views{max-height:calc(100vh - 24px);overflow-y:auto}.views a{padding-block:6px}}
 .reg{
@@ -59,11 +59,24 @@ details[open] summary::after{content:"–"}
 .ans .probe{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
 .done{border-color:var(--accent)}
 .done summary{color:var(--accent)}
-#list{display:grid;gap:10px}
+#r-list{display:grid;gap:10px}
+.lbl{display:block;color:var(--accent);font-size:15px}
+.maksud .lbl{color:var(--muted)}
+.probe{display:grid;gap:10px}
+dl{margin:0;display:grid;gap:8px;font-size:16px}
+dl>div{display:grid;grid-template-columns:200px 1fr;gap:4px 16px;padding-top:8px;border-top:1px solid var(--line)}
+dl>div[hidden]{display:none}
+dt{font-weight:700}
+dd{margin:0;max-width:70ch}
+.ans .terms .lbl{margin-bottom:6px}
+>details.terms{margin-top:24px}
+.search{display:grid;gap:6px;max-width:420px}
+.search input{font:400 17px var(--body);min-height:44px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);color:inherit}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin:0;padding:0}
 .four li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
 .four b{display:block;font:700 1.1rem var(--display);color:var(--accent)}
 @media(max-width:760px){
+  dl>div{grid-template-columns:1fr}
   .gate,.two{grid-template-columns:1fr}
   .six{grid-template-columns:repeat(2,1fr)} .four{grid-template-columns:1fr 1fr}
   .thermo li{grid-template-columns:1fr;gap:2px}
