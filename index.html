@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta tiga form DSS 05</title>
+<meta name="claude:search" content="Panduan visual berbahasa Indonesia untuk tiga form tugas DSS 05 Pengelola Higiene Sanitasi Pangan, skenario restoran berjaringan. Memuat siklus PDCA tiga form, matriks yang memetakan tiap bagian form ke bagian soal dan lampiran, serta anatomi kolom tiap form. Pembaca menekan titik pada matriks untuk membaca penjelasan singkatnya. Ada juga ringkasan skenario dengan alur perjalanan pangan, daftar kata kunci yang menunjukkan form tujuan tiap informasi, dan halaman yang menjelaskan kegunaan dan cara mengisi tiap tabel dengan satu contoh baris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: tiga blok visual berurutan: siklus PDCA, matriks bagian x sumber, anatomi kolom tiap form. Warna = jenis sumber. */
+:root{
+  color-scheme:light;
+  --bg:#f3f6f7; --surface:#ffffff; --ink:#12262b; --muted:#56696e; --line:#d5dee0;
+  --accent:#0b6b6f; --accent-soft:#dff0f0;
+  --soal:#2f4fb5; --soal-bg:#e6ebfb;
+  --l1:#0b6b6f; --l1-bg:#dcf0ee;
+  --l2:#8a2f6b; --l2-bg:#f6e4ef;
+  --warn:#8a5a00; --warn-bg:#fdf1d3;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.s{background:var(--soal-bg);color:var(--soal)}
+.l1{background:var(--l1-bg);color:var(--l1)}
+.l2{background:var(--l2-bg);color:var(--l2)}
+
+header{padding:36px 0 8px}
+.eyebrow{font-size:14px;color:var(--muted)}
+h1{font-size:clamp(2rem,5vw,2.8rem);margin-top:6px}
+section{margin-top:40px}
+h2{font-size:1.5rem}
+.hint{color:var(--muted);font-size:15px;margin-top:4px}
+
+/* ---------- PDCA ---------- */
+.loop{display:grid;grid-template-columns:1fr 44px 1fr;grid-template-rows:auto 44px auto;gap:6px;margin-top:16px}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.node .ph{font-family:var(--display);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.node b{font-family:var(--display);font-size:1.2rem;display:block;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags a{text-decoration:none;font-size:14px;font-weight:700;background:var(--accent);color:var(--surface);border-radius:8px;padding:3px 9px}
+.tags a span{font-weight:400}
+.start{position:absolute;top:-11px;right:14px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid currentColor}
+.arr{display:grid;place-items:center;color:var(--accent);font-size:26px;font-weight:700}
+.mid{display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--muted);font-size:14px}
+
+/* ---------- Matriks ---------- */
+.mx-wrap{overflow-x:auto;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+table.mx{border-collapse:separate;border-spacing:3px;width:100%;min-width:680px}
+.mx th{font-weight:700;font-size:13px;padding:4px 6px;border-radius:8px;text-align:center}
+.mx th small{display:block;font-weight:400;font-size:12px}
+.mx thead tr:first-child th{font-family:var(--display);font-size:14px}
+.mx th.row{text-align:left;white-space:nowrap;background:none}
+.mx th.row a{color:inherit;text-decoration:none;display:flex;gap:8px;align-items:center;font-size:15px}
+.code{background:var(--accent);color:var(--surface);font-size:13px;font-weight:700;border-radius:7px;padding:2px 7px;font-family:var(--display)}
+.mx td{text-align:center;padding:0;height:38px;border-radius:8px;background:var(--bg)}
+.mx td button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:38px;border-radius:8px}
+.mx td button i{display:block;border-radius:50%;width:12px;height:12px;background:var(--c)}
+.mx td button.main i{width:22px;height:22px}
+.mx td button:hover{background:var(--accent-soft)}
+.mx td button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--c)}
+.mx td button:focus-visible{outline:3px solid var(--accent)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:6px}
+#detail{margin-top:12px;background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:14px 16px;display:grid;gap:8px;min-height:92px}
+#detail .pair{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.chip{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+
+/* ---------- Anatomi ---------- */
+.form-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:28px 0 12px}
+.form-h .num{font-family:var(--display);font-weight:700;color:var(--accent)}
+.form-h h3{font-size:1.25rem}
+.cards{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;scroll-margin-top:12px}
+.card h4{margin:0;font-family:var(--display);font-size:1.1rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h4 em{font-style:normal;font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted)}
+.mock{display:flex;border:1.5px solid var(--ink);border-radius:10px;overflow-x:auto}
+.mock div{flex:1 1 0;min-width:120px;border-right:1px solid var(--line)}
+.mock div:last-child{border-right:0}
+.mock strong{display:block;background:var(--accent-soft);padding:6px 10px;font-size:14px}
+.mock span{display:block;padding:8px 10px 12px;font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.steps b{display:block;font-family:var(--display)}
+.steps span{color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.flags span{background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:700;border-radius:8px;padding:4px 10px}
+.bar{display:flex;height:26px;border-radius:7px;overflow:hidden;border:1px solid var(--line);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar i{display:grid;place-items:center;font-style:normal;color:var(--surface);white-space:nowrap;overflow:hidden}
+.bar .a{background:var(--accent)} .bar .b{background:var(--warn)} .bar .c{background:var(--soal)}
+.barcap{font-size:14px;color:var(--muted);margin-top:-6px}
+.views{display:flex;gap:6px;margin-top:18px;overflow-x:auto;position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.views a{text-decoration:none;color:var(--muted);font-family:var(--display);font-weight:700;font-size:15px;padding:7px 12px;border-radius:10px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.views a .vn{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;flex:none}
+.views a:hover{color:var(--ink);background:var(--surface)}
+.views a[aria-current="page"]{color:var(--surface);background:var(--accent)}
+@media (min-width:900px){
+  body{padding-right:200px}
+  .views{position:fixed;right:16px;top:50%;transform:translateY(-50%);flex-direction:column;width:176px;margin:0;padding:8px;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(18,38,43,.08)}
+  .views a{white-space:normal;line-height:1.2}
+}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.exp b{display:block;font-family:var(--display);font-size:14px;color:var(--accent);margin-bottom:2px}
+.exlabel{font-size:14px;color:var(--muted);margin-bottom:-6px}
+.mock.filled span{color:var(--ink)}
+ul.exlist{margin:0;padding-left:20px;display:grid;gap:4px}
+@media (max-width:700px){.exp{grid-template-columns:1fr}}
+/* ---------- Ringkasan skenario ---------- */
+.case{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;max-width:70ch;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.kpis b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.t{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.t.r{background:var(--soal-bg);color:var(--soal)} .t.al{background:var(--warn-bg);color:var(--warn)}
+.t.su{background:var(--l2-bg);color:var(--l2)} .t.aw{background:var(--l1-bg);color:var(--l1)}
+.t.no{border:1px solid var(--line);color:var(--muted)}
+.chain{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:6px;margin-top:16px;align-items:stretch}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st h3{font-size:1.05rem;margin-bottom:8px}
+.st h3 small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.pts li{display:grid;gap:3px}
+.pts .tg{display:flex;gap:5px;flex-wrap:wrap}
+.down{text-align:center;color:var(--accent);font-size:26px;font-weight:700;line-height:1;margin:6px 0}
+.outlet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.outlet>h3{font-size:1.05rem;margin-bottom:10px}
+.sub{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sub>div{background:var(--bg);border-radius:10px;padding:10px}
+.sub h4{margin:0 0 6px;font-family:var(--display);font-size:15px;color:var(--accent)}
+.cross{margin-top:8px;background:var(--surface);border:1px dashed var(--muted);border-radius:14px;padding:12px 14px}
+.cross h3{font-size:1.05rem;margin-bottom:8px}
+.cross .pts{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.rasa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.rasa div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;border-top:5px solid var(--k)}
+.rasa .L{font-family:var(--display);font-weight:700;font-size:2.6rem;line-height:1;color:var(--k)}
+.rasa b{display:block;font-family:var(--display);font-size:1.1rem;margin:4px 0}
+.rasa p{font-size:15px;color:var(--muted)}
+.rasa .n{font-size:14px;font-weight:700;margin-top:8px;color:var(--ink)}
+.money{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:7px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 86px;gap:10px;align-items:center;font-size:15px}
+.mrow .track{height:16px;background:var(--bg);border-radius:5px}
+.mrow .track i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.mrow .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.mtotal{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700;font-variant-numeric:tabular-nums}
+.mtotal .gap{color:var(--warn)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.read>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.read .n{font-family:var(--display);font-weight:700;color:var(--accent);font-size:1.6rem;line-height:1}
+.read b{font-family:var(--display);font-size:1.05rem}
+.read p{font-size:15px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.rules span{background:var(--warn-bg);color:var(--warn);font-weight:700;font-size:15px;border-radius:10px;padding:8px 12px}
+@media (max-width:760px){
+  .chain{grid-template-columns:1fr}.chain .arr{height:26px;transform:rotate(90deg)}
+  .sub{grid-template-columns:1fr}.rasa,.read{grid-template-columns:1fr 1fr}
+  .mrow{grid-template-columns:1fr 86px}.mrow .track{grid-column:1/-1;order:3}
+}
+/* ---------- Kata kunci ---------- */
+.f1{--k:var(--soal);--kb:var(--soal-bg)} .f2{--k:var(--l1);--kb:var(--l1-bg)} .f3{--k:var(--l2);--kb:var(--l2-bg)} .fr{--k:var(--warn);--kb:var(--warn-bg)}
+.passes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.passes>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.passes .n{font-family:var(--display);font-weight:700;color:var(--accent);font-size:1.6rem;line-height:1}
+.passes b{font-family:var(--display);font-size:1.1rem}
+.passes p{font-size:15px;color:var(--muted)}
+.passes .eg{font-size:15px}
+.circ{border:2px solid var(--ink);border-radius:999px;padding:0 5px}
+.und{text-decoration:underline 2px;text-underline-offset:3px}
+.boxed{outline:2px solid var(--ink);outline-offset:1px;border-radius:3px;padding:0 3px}
+.kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:16px}
+.kw>div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:4px 14px 14px 4px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.kw .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kw b{font-family:var(--display);font-size:1.05rem}
+.kw .to{background:var(--k);color:var(--surface);font-weight:700;font-size:13px;border-radius:7px;padding:2px 8px;white-space:nowrap}
+.kw .words{display:flex;flex-wrap:wrap;gap:5px}
+.kw .words span{background:var(--kb);color:var(--k);font-weight:700;font-size:14px;border-radius:6px;padding:2px 8px}
+.kw p{font-size:14px;color:var(--muted)}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px}
+.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:6px;vertical-align:-1px}
+.ann{display:grid;gap:12px;margin-top:16px}
+.ann>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ann .from{font-size:13px;color:var(--muted);margin-bottom:6px}
+.ann q{quotes:none;font-size:17px;line-height:2.3}
+mark{background:var(--kb);color:var(--ink);border-bottom:2px solid var(--k);padding:1px 3px;border-radius:3px;position:relative}
+mark sup{font-size:11px;font-weight:700;color:var(--k);margin-left:3px;font-family:var(--body);vertical-align:super;line-height:0}
+.ann .take{margin-top:8px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+@media (max-width:760px){.passes{grid-template-columns:1fr}}
+.facts{display:grid;gap:14px;margin-top:16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:stretch}
+.fg h3{grid-column:1/-1;font-size:1rem;color:var(--muted);margin-bottom:-4px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.fact b{font-family:var(--display);font-size:1.35rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.fact p{font-size:15px;color:var(--muted)}
+.fact span{font-size:13px;font-weight:700;color:var(--accent)}
+.fact.bad{background:var(--warn-bg);border-color:var(--warn)}
+.fact.bad b,.fact.bad span{color:var(--warn)} .fact.bad p{color:var(--ink)}
+.fact.sum{border:2px solid var(--accent)}
+.rulebox{display:grid;gap:12px;margin-top:16px}
+.rule{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--warn);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.rh{display:flex;gap:10px;align-items:center}
+.rn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--warn);color:var(--surface);font-family:var(--display);font-weight:700;flex:none}
+.rule h3{font-size:1.15rem}
+.rule p{max-width:75ch}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs>div{border-radius:10px;padding:10px 12px;font-size:15px}
+.vs b{display:block;font-size:13px;margin-bottom:2px}
+.vs .no{background:#fbe6e4;color:#7a1f16}
+.vs .yes{background:var(--l1-bg);color:var(--ink)} .vs .yes b{color:var(--l1)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.three>div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px;display:grid;gap:4px;align-content:start}
+.three b{font-family:var(--display);color:var(--accent)}
+.three i{font-style:normal;font-weight:700}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.who>div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.who b{display:block;color:var(--ink);font-size:15px}
+.note{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.vs,.three{grid-template-columns:1fr}}
+/* ---------- Prioritas ---------- */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.qs>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.qs .L{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.qs q{quotes:none;font-weight:700}
+.qs ol{margin:0;padding-left:0;list-style:none;display:grid;gap:3px;font-size:14px;color:var(--muted)}
+.qs ol b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--accent-soft);color:var(--accent);margin-right:6px;font-size:12px}
+.rank{margin-top:16px;display:grid;gap:8px}
+.prow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center;transition:transform .25s}
+.prow .pos{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--muted);text-align:center}
+.prow .nm b{display:block;font-size:16px}
+.prow .nm span{font-size:13px;color:var(--muted)}
+.prow .tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.prow.top{border:2px solid var(--accent);background:var(--accent-soft)}
+.prow.top .pos{color:var(--accent)}
+.prow.short{border-left:5px solid var(--accent)}
+.prow.top .tag{background:var(--accent);color:var(--surface)}
+.prow.short:not(.top) .tag{background:var(--l1-bg);color:var(--l1)}
+.sc{display:flex;gap:10px}
+.sc fieldset{border:0;margin:0;padding:0;display:grid;gap:2px;justify-items:center}
+.sc legend{font-size:11px;color:var(--muted);font-weight:700;padding:0;text-align:center;width:100%}
+.sc .opts{display:flex;gap:2px}
+.sc button{font:inherit;font-size:13px;font-weight:700;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.sc button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tot{font-family:var(--display);font-weight:700;font-size:1.3rem;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.tot small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);font-weight:400}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.tools button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+.focus{margin-top:16px;background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+.focus h3{font-size:1.2rem}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.fl>div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.fl b{display:inline-block;background:var(--accent);color:var(--surface);font-family:var(--display);font-size:13px;border-radius:7px;padding:1px 7px;margin-right:6px}
+.why{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:15px;max-width:80ch}
+@media (max-width:760px){
+  .qs{grid-template-columns:1fr}
+  .prow{grid-template-columns:30px minmax(0,1fr) auto}
+  .prow .sc{grid-column:1/-1;justify-content:space-between}
+}
+/* ---------- Prosedur kunci ---------- */
+.pk{display:grid;gap:12px;margin-top:4px}
+.pk-what{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15px;max-width:80ch}
+.pk h5{margin:6px 0 0;font-family:var(--display);font-size:1rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pk h5 small{font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted)}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.pkc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start;background:var(--surface)}
+.pkc .hd{display:flex;gap:8px;align-items:center}
+.pkc .no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--display);font-weight:700;font-size:13px;flex:none}
+.pkc b{font-family:var(--display);font-size:15px;line-height:1.2}
+.pkc ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:2px}
+.pkc .case{background:var(--warn-bg);color:var(--warn);border:0;border-radius:8px;padding:6px 9px;font-size:13px;margin:0;max-width:none}
+.pkc .case strong{display:block}
+.pkc.sys .no{background:var(--soal)}
+.pkc.sup .no{background:var(--l2)}
+.pk-how{display:grid;gap:6px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.pk-how code{font-family:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:14px}
+.mat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.mat>b{font-family:var(--display);font-size:15px;color:var(--l2)}
+.mat ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mat li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;font-size:15px;align-items:start}
+.mat .mc{background:var(--l2-bg);color:var(--l2);font-weight:700;font-size:13px;border-radius:7px;padding:2px 8px;justify-self:start}
+.mat .use{color:var(--muted)}
+.mat .use::before{content:"→ "}
+@media (max-width:700px){.mat li{grid-template-columns:1fr;gap:3px}}
+/* ---------- Mulai di sini ---------- */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;counter-reset:q}
+.ladder li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.3fr) 120px;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:q}
+.ladder li::before{content:counter(q);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--display);font-weight:700}
+.ladder .qq{font-weight:700}
+.ladder .ex{color:var(--muted);font-size:15px}
+.ladder .col{justify-self:end;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:7px;padding:3px 9px;text-align:right}
+.ladder-head{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.3fr) 120px;gap:12px;font-size:13px;color:var(--muted);font-weight:700;margin-top:16px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.ladder-head span:last-child{text-align:right}
+.time{display:flex;margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.time>div{padding:10px;border-right:1px solid var(--line);display:grid;gap:2px;align-content:start;min-width:0}
+.time>div:last-child{border-right:0}
+.time b{font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.time span{font-size:14px;font-weight:700}
+.time small{font-size:13px;color:var(--muted)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-top:16px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.gloss dt{font-family:var(--display);font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:1px 0 0}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+.checks .tg2{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+#checkcount{font-weight:700;color:var(--accent)}
+@media (max-width:760px){
+  .ladder li{grid-template-columns:40px minmax(0,1fr)}
+  .ladder .ex,.ladder .col{grid-column:2;justify-self:start;text-align:left}
+  .ladder-head{display:none}
+  .time{flex-direction:column}.time>div{flex:none!important;border-right:0;border-bottom:1px solid var(--line)}
+}
+footer{margin-top:36px;color:var(--muted);font-size:14px}
+
+@media (max-width:700px){
+  .loop{grid-template-columns:1fr;grid-template-rows:none}
+  .loop .n-plan{order:1}.loop .a1{order:2}.loop .n-do{order:3}.loop .a2{order:4}.loop .n-check{order:5}.loop .a3{order:6}.loop .n-act{order:7}.loop .a4{order:8}
+  .mid{display:none}
+  .arr{height:30px}
+  .steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">DSS 05 Pengelola Higiene Sanitasi Pangan · Rantau Bowl &amp; Grill</p>
+  <h1>Peta tiga form</h1>
+  <nav class="views" aria-label="Halaman">
+    <a href="#mulai" data-view="mulai" aria-current="page"><span class="vn">0</span>Mulai di sini</a>
+    <a href="#ringkasan" data-view="ringkasan"><span class="vn">1</span>Ringkasan skenario</a>
+    <a href="#kata-kunci" data-view="kata-kunci"><span class="vn">2</span>Trik kata kunci</a>
+    <a href="#prioritas" data-view="prioritas"><span class="vn">3</span>Pilih masalah utama</a>
+    <a href="#peta" data-view="peta"><span class="vn">4</span>Peta</a>
+    <a href="#penjelasan" data-view="penjelasan"><span class="vn">5</span>Penjelasan tiap tabel</a>
+  </nav>
+</header>
+
+<div id="v-mulai">
+
+<section aria-labelledby="h-m1">
+  <h2 id="h-m1">Satu masalah, sepuluh pertanyaan</h2>
+  <p class="hint">Ini kerangka berpikirnya. Ambil satu masalah, jawab sepuluh pertanyaan ini berurutan, dan setiap jawaban langsung menjadi isi satu kolom form. Ulangi untuk masalah berikutnya.</p>
+  <div class="ladder-head" aria-hidden="true"><span></span><span>Tanyakan</span><span>Contoh: pencairan ayam (Lampiran 2 #5)</span><span>Masuk ke</span></div>
+  <ol class="ladder">
+    <li><span class="qq">Apa yang salah?</span><span class="ex">Ayam beku dicairkan di suhu ruang</span><span class="col">2A Problem · 3 Kasus</span></li>
+    <li><span class="qq">Di mana terjadinya?</span><span class="ex">Area persiapan, beberapa outlet</span><span class="col">2A Location</span></li>
+    <li><span class="qq">Apa buktinya?</span><span class="ex">Dicairkan di suhu ruang, waktu tidak dicatat</span><span class="col">2A Evidence</span></li>
+    <li><span class="qq">Aturan apa yang dilanggar?</span><span class="ex">Thawing harus di chiller atau air mengalir (Modul Materi 4, Prinsip 3)</span><span class="col">2A Reference</span></li>
+    <li><span class="qq">Apa yang dibereskan sekarang?</span><span class="ex">Pindahkan ayam ke chiller, nilai kelayakannya</span><span class="col">3 Koreksi</span></li>
+    <li><span class="qq">Kenapa bisa terjadi?</span><span class="ex">Kapasitas chiller terbatas, belum ada SOP pencairan</span><span class="col">3 Korektif</span></li>
+    <li><span class="qq">Prosedur apa yang harus ada?</span><span class="ex">Prinsip Higiene Sanitasi Pangan – Pengolahan (thawing)</span><span class="col">2B</span></li>
+    <li><span class="qq">Bagaimana tahu prosedur itu dijalankan?</span><span class="ex">Outlet mencatat waktu mulai dan selesai thawing; supervisor area memeriksa</span><span class="col">2C</span></li>
+    <li><span class="qq">Siapa, kapan, berapa biayanya?</span><span class="ex">Chiller 4 outlet Rp48 juta; briefing thawing bulan 1 oleh supervisor area</span><span class="col">1A · 1B · 1C</span></li>
+    <li><span class="qq">Apa yang ditunjukkan ke pemeriksa?</span><span class="ex">SOP thawing, catatan waktu terisi, daftar hadir briefing</span><span class="col">3 Kesiapan inspeksi</span></li>
+  </ol>
+  <p class="hint" style="margin-top:10px">Contoh isian adalah usulan, bukan kunci jawaban. Pertanyaan 5 dan 6 sering tertukar: 5 membereskan kejadiannya, 6 menghilangkan penyebabnya.</p>
+</section>
+
+<section aria-labelledby="h-m2">
+  <h2 id="h-m2">Pembagian waktu 180 menit</h2>
+  <p class="hint">Usulan pembagian. Form 2 dan 3 dikerjakan lebih dulu karena Form 1 bergantung pada keduanya.</p>
+  <div class="time">
+    <div style="flex:20"><b>20′</b><span>Baca dan tandai</span><small>Tab 1 dan 2</small></div>
+    <div style="flex:15"><b>15′</b><span>Pilih masalah</span><small>Tab 3</small></div>
+    <div style="flex:40"><b>40′</b><span>Form 2</span><small>8 masalah, prosedur, monitoring</small></div>
+    <div style="flex:40"><b>40′</b><span>Form 3</span><small>Koreksi dan korektif tiap masalah</small></div>
+    <div style="flex:45"><b>45′</b><span>Form 1</span><small>Program, biaya, pelatihan</small></div>
+    <div style="flex:20"><b>20′</b><span>Cek akhir</span><small>Daftar periksa di bawah</small></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-m3">
+  <h2 id="h-m3">Istilah yang perlu dipahami</h2>
+  <dl class="gloss">
+    <div><dt>TPP</dt><dd>Tempat Pengelolaan Pangan. Di kasus ini: dapur pusat, gudang, dan outlet.</dd></div>
+    <div><dt>PLOR</dt><dd>Problem, Location, Objective evidence, Reference. Cara menulis temuan di 2A.</dd></div>
+    <div><dt>Bukti objektif</dt><dd>Fakta yang bisa dilihat atau diukur, sebaiknya dengan angka. Bukan pendapat.</dd></div>
+    <div><dt>Koreksi</dt><dd>Membereskan kejadian yang sedang terjadi.</dd></div>
+    <div><dt>Tindakan korektif</dt><dd>Menghilangkan akar penyebab agar tidak terulang di tempat yang sama.</dd></div>
+    <div><dt>Pencegahan</dt><dd>Menerapkan perbaikan di tempat lain yang belum bermasalah.</dd></div>
+    <div><dt>Monitoring</dt><dd>Pemeriksaan rutin oleh pelaksana sendiri, misalnya mencatat suhu.</dd></div>
+    <div><dt>Verifikasi</dt><dd>Orang lain mengecek bahwa monitoring dilakukan dengan benar.</dd></div>
+    <div><dt>Validasi</dt><dd>Membuktikan bahwa cara pengendaliannya memang berhasil.</dd></div>
+    <div><dt>Thawing</dt><dd>Pencairan bahan beku.</dd></div>
+    <div><dt>Suhu inti</dt><dd>Suhu di bagian paling tebal makanan, diukur dengan termometer tusuk.</dd></div>
+    <div><dt>Kalibrasi</dt><dd>Mengecek bahwa termometer menunjukkan angka yang benar.</dd></div>
+    <div><dt>Batch dan lot</dt><dd>Kode kelompok produksi atau bahan, untuk melacak asal produk.</dd></div>
+    <div><dt>Retained sample</dt><dd>Contoh makanan yang disimpan untuk diuji bila ada keluhan.</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="h-m4">
+  <h2 id="h-m4">Daftar periksa sebelum mengumpulkan</h2>
+  <p class="hint"><span id="checkcount">0 dari 10</span> sudah dicentang.</p>
+  <ul class="checks" id="checks">
+    <li><label><input type="checkbox" id="c1"><span>Kepala Form 1 diisi PT Rasa Rantau Nusantara</span><span class="tg2">1</span></label></li>
+    <li><label><input type="checkbox" id="c2"><span>Form 2A berisi minimal 8 masalah</span><span class="tg2">2A</span></label></li>
+    <li><label><input type="checkbox" id="c3"><span>Form 3 memakai masalah dan urutan yang sama dengan 2A</span><span class="tg2">3</span></label></li>
+    <li><label><input type="checkbox" id="c4"><span>Tiap baris Form 3 punya koreksi dan tindakan korektif yang berbeda</span><span class="tg2">3</span></label></li>
+    <li><label><input type="checkbox" id="c5"><span>Total biaya yang dijalankan di 1B paling banyak Rp150 juta, dan item yang ditunda punya pengendalian sementara</span><span class="tg2">1B</span></label></li>
+    <li><label><input type="checkbox" id="c6"><span>Jadwal pelatihan eksternal paling banyak 12 orang per bulan</span><span class="tg2">1C</span></label></li>
+    <li><label><input type="checkbox" id="c7"><span>Setiap kegiatan menyebut siapa pelaksana atau penanggung jawabnya</span><span class="tg2">Semua</span></label></li>
+    <li><label><input type="checkbox" id="c8"><span>Tidak ada kalimat "keluhan disebabkan oleh ..."</span><span class="tg2">Semua</span></label></li>
+    <li><label><input type="checkbox" id="c9"><span>Pasal regulasi hanya ditulis jika sudah diperiksa di naskahnya</span><span class="tg2">2A</span></label></li>
+    <li><label><input type="checkbox" id="c10"><span>Masalah fokus muncul di Form 2, Form 3, dan Form 1</span><span class="tg2">Semua</span></label></li>
+  </ul>
+</section>
+
+</div>
+
+<div id="v-ringkasan" hidden>
+
+<section aria-labelledby="h-case">
+  <h2 id="h-case">Kasusnya dalam satu menit</h2>
+  <p class="case">3 Desember 2026: beberapa konsumen dari dua outlet mengeluh gangguan pencernaan. Penyebab dan menunya belum diketahui. Perusahaan diminta mengevaluasi seluruh sistem higiene sanitasi di dapur pusat dan 12 outlet.</p>
+  <div class="facts">
+    <div class="fg"><h3>Tempat</h3>
+      <div class="fact"><b>12 outlet</b><p>Restoran yang melayani konsumen, tersebar di 4 kota.</p><span>Dipakai di 1A, 2A</span></div>
+      <div class="fact"><b>1 dapur pusat</b><p>Membuat bumbu, saus, ayam berbumbu, sambal, lalu mengirimnya ke 12 outlet.</p><span>Dipakai di 1A, 2A, 2B</span></div>
+      <div class="fact"><b>1 gudang pusat</b><p>Menyimpan bahan kering dan bahan dingin.</p><span>Dipakai di 1A, 2A</span></div>
+    </div>
+    <div class="fg"><h3>Kendaraan</h3>
+      <div class="fact"><b>3 kendaraan boks</b><p>Mengantar produk dari dapur pusat ke outlet, 2 kali sehari.</p><span>Dipakai di 1A</span></div>
+      <div class="fact bad"><b>Hanya 1 yang ada pendingin</b><p>2 kendaraan lain tidak punya pendingin, tetapi tetap dipakai membawa produk dingin. Ini masalah.</p><span>Dipakai di 2A, 3, 1B</span></div>
+    </div>
+    <div class="fg"><h3>Orang</h3>
+      <div class="fact"><b>96 pekerja outlet</b><p>Bekerja di 12 outlet.</p><span>Dipakai di 1C</span></div>
+      <div class="fact"><b>18 pekerja dapur dan gudang</b><p>Bekerja di dapur pusat dan gudang pusat.</p><span>Dipakai di 1C</span></div>
+      <div class="fact sum"><b>114 pekerja total</b><p>96 + 18. Angka inilah yang dipakai untuk menghitung pelatihan.</p><span>Dipakai di 1C, 2A</span></div>
+      <div class="fact"><b>6 supervisor area</b><p>Mengawasi outlet. Cocok sebagai pemeriksa (verifikasi).</p><span>Dipakai di 1C, 2C</span></div>
+      <div class="fact"><b>1 QA pusat</b><p>Satu-satunya orang mutu di kantor pusat. Hanya satu orang, jadi bebannya besar.</p><span>Dipakai di 2C, 3</span></div>
+    </div>
+    <div class="fg"><h3>Uang dan pelatihan</h3>
+      <div class="fact"><b>Rp150.000.000</b><p>Uang yang tersedia untuk 3 bulan pertama. Tidak boleh lebih.</p><span>Dipakai di 1B</span></div>
+      <div class="fact bad"><b>Kurang Rp62.000.000</b><p>Kebutuhan perbaikan Rp212.000.000, jadi tidak semua bisa dibeli sekarang.</p><span>Dipakai di 1B</span></div>
+      <div class="fact"><b>12 orang per bulan</b><p>Batas pekerja yang boleh ikut pelatihan di luar. Briefing internal boleh dilakukan di tiap outlet.</p><span>Dipakai di 1C</span></div>
+    </div>
+    <div class="fg"><h3>Lain-lain</h3>
+      <div class="fact"><b>±3.600 porsi per hari</b><p>Jumlah makanan yang dijual seluruh outlet setiap hari. Menunjukkan banyaknya konsumen yang berisiko.</p><span>Dipakai di 1A</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-chain">
+  <h2 id="h-chain">Ikuti perjalanan pangan</h2>
+  <p class="hint">Baca skenario mengikuti makanannya, dari gudang sampai piring. Nomor #1 sampai #10 adalah nomor bukti di Lampiran 2. Label warna adalah kelompok RASA di bagian berikutnya.</p>
+  <div class="chain">
+    <div class="st"><h3>Gudang pusat<small>terima dan simpan bahan</small></h3>
+      <ul class="pts">
+        <li>Suhu bahan dingin tidak diperiksa di setiap penerimaan<span class="tg"><span class="t su">Suhu</span><span class="t no">Lampiran 1 no. 2</span></span></li>
+        <li>Sebagian bahan tanpa label tanggal terima<span class="tg"><span class="t r">Rekaman</span><span class="t no">Lampiran 1 no. 2</span></span></li>
+      </ul></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="st"><h3>Dapur pusat<small>bumbu, saus, ayam berbumbu, sambal</small></h3>
+      <ul class="pts">
+        <li>Saus matang didinginkan dalam wadah besar. 4 dari 6 batch tanpa catatan waktu dan suhu<span class="tg"><span class="t su">Suhu</span><span class="t no">#1</span></span></li>
+        <li>Kode batch belum konsisten di wadah<span class="tg"><span class="t r">Rekaman</span><span class="t no">#10</span></span></li>
+      </ul></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="st"><h3>Kendaraan<small>2 kali sehari, 45 sampai 120 menit</small></h3>
+      <ul class="pts">
+        <li>2 dari 3 kendaraan tanpa pendingin tetap membawa produk dingin. Produk tiba 10–16°C<span class="tg"><span class="t su">Suhu</span><span class="t no">#2</span></span></li>
+        <li>Form suhu hanya berisi centang, tanpa angka<span class="tg"><span class="t r">Rekaman</span><span class="t no">#2</span></span></li>
+      </ul></div>
+  </div>
+  <div class="down" aria-hidden="true">↓</div>
+  <div class="outlet">
+    <h3>12 outlet</h3>
+    <div class="sub">
+      <div><h4>1. Terima</h4><ul class="pts"><li>Hanya jumlah dan kemasan yang dicek. Suhu tidak selalu dicatat<span class="tg"><span class="t su">Suhu</span><span class="t no">#3</span></span></li></ul></div>
+      <div><h4>2. Simpan</h4><ul class="pts"><li>Chiller 6–12°C di 5 outlet. Kapasitas kurang di 4 outlet. Termometer tanpa bukti kalibrasi<span class="tg"><span class="t su">Suhu</span><span class="t no">#4</span></span></li></ul></div>
+      <div><h4>3. Cairkan</h4><ul class="pts"><li>Ayam beku dicairkan di suhu ruang, waktunya tidak dicatat<span class="tg"><span class="t su">Suhu</span><span class="t no">#5</span></span></li></ul></div>
+      <div><h4>4. Masak</h4><ul class="pts"><li>Suhu inti ayam 68–76°C. Titik ukur berbeda antarpekerja, catatan tidak untuk semua batch<span class="tg"><span class="t su">Suhu</span><span class="t no">#6</span></span></li></ul></div>
+      <div><h4>5. Sajikan</h4><ul class="pts">
+        <li>Saus dan sambal yang sudah dibuka dipakai lagi di shift berikutnya tanpa label waktu<span class="tg"><span class="t su">Suhu dan waktu</span><span class="t no">#7</span></span></li>
+        <li>Alat berkode warna dipakai silang untuk mentah dan siap santap<span class="tg"><span class="t al">Alat</span><span class="t no">#8</span></span></li></ul></div>
+    </div>
+  </div>
+  <div class="cross">
+    <h3>Berlaku di semua lokasi</h3>
+    <ul class="pts">
+      <li>Baru 38 dari 114 pekerja tercatat terlatih. 6 pekerja belum menyerahkan bukti cek kesehatan<span class="tg"><span class="t aw">Awak</span><span class="t no">#9</span></span></li>
+      <li>Keluhan, sampel makanan, nomor lot, dan checklist tersimpan terpisah per outlet<span class="tg"><span class="t r">Rekaman</span><span class="t no">#10</span></span></li>
+      <li>Hanya 7 dari 12 outlet punya checklist suhu chiller lengkap 7 hari terakhir<span class="tg"><span class="t r">Rekaman</span><span class="t no">Lampiran 1 no. 4</span></span></li>
+      <li>Juga ada: 2 outlet tanpa laporan hama bulan ini, 1 tandon air tanpa catatan pembersihan, 1 talenan dengan hasil usap lebih tinggi<span class="tg"><span class="t no">Lampiran 1 no. 3 dan 4</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-rasa">
+  <h2 id="h-rasa">Ingat dengan RASA</h2>
+  <p class="hint">Sepuluh bukti di Lampiran 2 masuk ke empat kelompok. RASA adalah alat bantu ingat dari panduan ini, bukan istilah dari soal.</p>
+  <div class="rasa">
+    <div style="--k:var(--soal)"><span class="L">R</span><b>Rekaman</b><p>Catatan, label, ketertelusuran, dan keluhan yang terpisah atau tidak lengkap.</p><p class="n">1 bukti: #10</p></div>
+    <div style="--k:var(--warn)"><span class="L">A</span><b>Alat</b><p>Alat mentah dan matang dipakai silang.</p><p class="n">1 bukti: #8</p></div>
+    <div style="--k:var(--l2)"><span class="L">S</span><b>Suhu dan waktu</b><p>Pendinginan, distribusi, penerimaan, chiller, pencairan, pemasakan, saus yang sudah dibuka.</p><p class="n">7 bukti: #1 sampai #7</p></div>
+    <div style="--k:var(--l1)"><span class="L">A</span><b>Awak</b><p>Kesehatan dan pelatihan pekerja.</p><p class="n">1 bukti: #9</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-money">
+  <h2 id="h-money">Uangnya tidak cukup</h2>
+  <p class="hint">Sepuluh kebutuhan dari Lampiran 1 no. 5. Anda yang memutuskan mana yang jalan, bertahap, atau ditunda.</p>
+  <div class="money" id="money"></div>
+</section>
+
+<section aria-labelledby="h-read">
+  <h2 id="h-read">Empat langkah memecah skenario</h2>
+  <p class="hint">Tiap langkah langsung menghasilkan isi untuk bagian form tertentu.</p>
+  <div class="read">
+    <div><span class="n">1</span><b>Kunci batasnya</b><p>Catat anggaran Rp150 juta dan kuota pelatihan 12 orang per bulan.</p><span class="tg"><span class="chip s">Soal A</span></span><div class="tags"><a href="#b-1b">1B</a><a href="#b-1c">1C</a></div></div>
+    <div><span class="n">2</span><b>Ikuti perjalanan pangan</b><p>Tandai tahap yang lemah dari gudang sampai penyajian.</p><span class="tg"><span class="chip s">Soal C</span> <span class="chip l1">Lampiran 1 no. 2</span></span><div class="tags"><a href="#b-2b">2B</a><a href="#b-1a">1A</a></div></div>
+    <div><span class="n">3</span><b>Kumpulkan bukti</b><p>Pasangkan tiap titik lemah dengan bukti dan angkanya.</p><span class="tg"><span class="chip l2">Lampiran 2</span> <span class="chip l1">Lampiran 1 no. 3 dan 4</span></span><div class="tags"><a href="#b-2a">2A</a><a href="#b-3">3</a><a href="#b-2c">2C</a></div></div>
+    <div><span class="n">4</span><b>Hitung uang dan orang</b><p>Pilih perbaikan yang muat di anggaran dan jadwalkan pelatihan.</p><span class="tg"><span class="chip l1">Lampiran 1 no. 5 dan 4</span></span><div class="tags"><a href="#b-1b">1B</a><a href="#b-1c">1C</a></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">Empat rambu dari Soal E</h2>
+  <p class="hint">Berlaku di semua form. Melanggar satu rambu bisa membuat jawaban yang isinya benar tetap dinilai keliru.</p>
+  <div class="rulebox">
+
+    <article class="rule"><div class="rh"><span class="rn">1</span><h3>Jangan simpulkan penyebab keluhan</h3></div>
+      <p><b>Artinya:</b> penyebab keluhan konsumen 3 Desember belum diketahui. Anda boleh menulis temuan, tetapi jangan menyebut temuan itu sebagai penyebab keluhan.</p>
+      <p><b>Kapan boleh menyimpulkan:</b> hanya jika ada bukti pola keluhan (siapa, kapan, menu apa), penelusuran batch bahan, atau hasil laboratorium.</p>
+      <div class="vs"><div class="no"><b>Salah</b>Keluhan disebabkan saus yang tidak didinginkan dengan benar.</div>
+        <div class="yes"><b>Benar</b>Pendinginan saus tidak terkendali (temuan). Keluhan diinvestigasi: kumpulkan data per outlet, tanggal, menu, dan batch, lalu uji sampel yang tersedia.</div></div>
+    </article>
+
+    <article class="rule"><div class="rh"><span class="rn">2</span><h3>Tulis pasal hanya jika sudah diperiksa</h3></div>
+      <p><b>Artinya:</b> nomor pasal atau lampiran regulasi di kolom Reference harus dicek di naskah resminya. Jangan menebak atau menyalin dari ingatan.</p>
+      <p><b>Kalau belum sempat memeriksa:</b> tulis persyaratannya saja tanpa nomor pasal, atau rujuk ke SOP perusahaan.</p>
+      <div class="vs"><div class="no"><b>Salah</b>Melanggar Pasal 12 (ditulis tanpa membuka naskahnya).</div>
+        <div class="yes"><b>Benar</b>Nomor pasal disalin setelah naskahnya dibuka. Atau: "Persyaratan penyimpanan dingin (SOP merek)".</div></div>
+    </article>
+
+    <article class="rule"><div class="rh"><span class="rn">3</span><h3>Pisahkan koreksi, korektif, dan pencegahan</h3></div>
+      <p><b>Artinya:</b> tiga tindakan ini berbeda waktu dan sasarannya. Ingat dengan tiga pertanyaan:</p>
+      <div class="three">
+        <div><b>Koreksi</b><i>Apa yang dibereskan hari ini?</i>Pindahkan ayam yang sedang dicairkan ke chiller dan nilai kelayakannya.</div>
+        <div><b>Tindakan korektif</b><i>Apa akar penyebabnya, dan bagaimana dihilangkan?</i>Kapasitas chiller kurang: tambah chiller di 4 outlet, buat SOP pencairan dengan catatan waktu.</div>
+        <div><b>Pencegahan</b><i>Bagaimana agar outlet lain tidak mengalami hal yang sama?</i>Terapkan SOP pencairan dan briefing di semua outlet, termasuk yang belum bermasalah.</div>
+      </div>
+      <p class="note">Contoh di atas memakai temuan pencairan ayam (Lampiran 2 #5).</p>
+    </article>
+
+    <article class="rule"><div class="rh"><span class="rn">4</span><h3>Sebut siapa yang mengendalikan</h3></div>
+      <p><b>Artinya:</b> setiap kegiatan harus punya pelaksana yang jelas. Kalimat tanpa pelaku tidak bisa diperiksa.</p>
+      <div class="who">
+        <div><b>Dapur pusat</b>Pendinginan saus dan bumbu, kode batch</div>
+        <div><b>Gudang dan distribusi</b>Suhu saat terima, muat, dan di kendaraan</div>
+        <div><b>Outlet</b>Terima, simpan, cairkan, masak, sajikan, catat harian</div>
+        <div><b>Supervisor area</b>Memeriksa catatan dan praktik di outlet</div>
+        <div><b>QA pusat</b>Rekap keluhan, jadwal kalibrasi, validasi, eskalasi</div>
+      </div>
+      <div class="vs"><div class="no"><b>Salah</b>Suhu chiller dipantau.</div>
+        <div class="yes"><b>Benar</b>Outlet mencatat suhu chiller tiap shift, supervisor area memeriksa formnya tiap minggu, QA pusat merekap tiap bulan.</div></div>
+      <p class="note">Pembagian tugas dan frekuensi di atas adalah contoh usulan, bukan dari soal.</p>
+    </article>
+  </div>
+</section>
+
+</div>
+
+<div id="v-kata-kunci" hidden>
+
+<section aria-labelledby="h-pass">
+  <h2 id="h-pass">Baca tiga kali, cari tiga hal</h2>
+  <p class="hint">Jangan membaca skenario dari atas sampai bawah sekaligus. Sapu tiga kali, tiap kali hanya mencari satu jenis kata.</p>
+  <div class="passes">
+    <div><span class="n">1</span><b>Lingkari angka</b><p>Rp, °C, menit, "x dari y", jumlah orang.</p><p class="eg"><span class="circ">6–12°C</span> · <span class="circ">4 dari 6</span> · <span class="circ">Rp150 jt</span></p><div class="tags"><a href="#b-2a">2A bukti</a><a href="#b-1b">1B</a><a href="#b-1c">1C</a></div></div>
+    <div><span class="n">2</span><b>Garis bawahi kata negatif</b><p>Tidak, belum, tanpa, hanya, sebagian, terpisah.</p><p class="eg"><span class="und">tidak lengkap</span> · <span class="und">belum</span> · <span class="und">tanpa pendingin</span></p><div class="tags"><a href="#b-2a">2A masalah</a><a href="#b-3">3 kasus</a></div></div>
+    <div><span class="n">3</span><b>Kotak "karena" dan "siapa"</b><p>Penyebab di balik masalah, dan pihak yang bertanggung jawab.</p><p class="eg"><span class="boxed">karena kapasitas terbatas</span> · <span class="boxed">supervisor area</span></p><div class="tags"><a href="#b-3">3 korektif</a><a href="#b-1a">1A</a><a href="#b-2c">2C</a></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-kw">
+  <h2 id="h-kw">Kamus kata kunci</h2>
+  <p class="hint">Begitu menemukan kata ini di skenario, Anda sudah tahu ke kolom mana informasinya masuk.</p>
+  <div class="legend2"><span class="f1">Form 1</span><span class="f2">Form 2</span><span class="f3">Form 3</span><span class="fr">Rambu, jangan dilanggar</span></div>
+  <div class="kw">
+    <div class="f2"><div class="top"><b>Sinyal masalah</b><span class="to">2A Problem</span></div>
+      <div class="words"><span>tidak</span><span>belum</span><span>tanpa</span><span>hanya</span><span>sebagian</span><span>tidak lengkap</span><span>tidak konsisten</span><span>tidak seragam</span><span>tidak rutin</span></div>
+      <p>Setiap kalimat dengan kata ini adalah calon ketidaksesuaian, lalu menjadi satu baris di Form 3.</p></div>
+    <div class="f2"><div class="top"><b>Angka bukti</b><span class="to">2A Evidence</span></div>
+      <div class="words"><span>°C</span><span>x dari y</span><span>rentang</span><span>menit</span><span>pada n outlet</span></div>
+      <p>Salin angkanya apa adanya. Bukti tanpa angka lemah.</p></div>
+    <div class="f2"><div class="top"><b>Nama tempat</b><span class="to">2A Location</span></div>
+      <div class="words"><span>gudang</span><span>dapur pusat</span><span>area muat</span><span>kendaraan</span><span>penerimaan outlet</span><span>chiller</span><span>area persiapan</span></div>
+      <p>Tulis tempat sespesifik mungkin, bukan sekadar "outlet".</p></div>
+    <div class="f2"><div class="top"><b>Kata kerja proses</b><span class="to">2B Prosedur</span></div>
+      <div class="words"><span>diterima</span><span>disimpan</span><span>didinginkan</span><span>dikemas</span><span>dikirim</span><span>dicairkan</span><span>dimasak</span><span>disajikan</span><span>dibuka</span></div>
+      <p>Tiap kata kerja adalah satu tahap. Tahap yang lemah butuh prosedur kunci.</p></div>
+    <div class="f2"><div class="top"><b>Kata rekaman dan alat ukur</b><span class="to">2C</span></div>
+      <div class="words"><span>catatan</span><span>checklist</span><span>form</span><span>label</span><span>kode batch</span><span>termometer</span><span>kalibrasi</span><span>verifikasi</span><span>uji laboratorium</span><span>usap</span></div>
+      <p>Kata ini memberi tahu apa yang harus dipantau, oleh siapa, dan direkam di mana.</p></div>
+    <div class="f3"><div class="top"><b>Kata penyebab</b><span class="to">3 Korektif</span></div>
+      <div class="words"><span>karena</span><span>kapasitas terbatas</span><span>hanya 1 kendaraan</span><span>belum ada jadwal</span><span>orientasi singkat</span><span>dikelola masing-masing</span></div>
+      <p>Ini akar penyebab. Tindakan korektif menyerang kata ini, bukan gejalanya.</p></div>
+    <div class="f3"><div class="top"><b>Kata keluhan dan ketertelusuran</b><span class="to">3 Kesiapan</span></div>
+      <div class="words"><span>keluhan</span><span>retained sample</span><span>nomor lot</span><span>batch</span><span>eskalasi</span><span>sistem pusat</span></div>
+      <p>Bahan untuk tindak lanjut keluhan lintas outlet dan pengawasan pusat.</p></div>
+    <div class="f1"><div class="top"><b>Uang dan orang</b><span class="to">1B · 1C</span></div>
+      <div class="words"><span>Rp</span><span>anggaran</span><span>estimasi</span><span>selisih</span><span>pelatihan</span><span>briefing</span><span>kompetensi</span><span>orang per bulan</span></div>
+      <p>Uang ke 1B, pelatihan ke 1C. Selalu cek batasnya di Soal A.</p></div>
+    <div class="f1"><div class="top"><b>Siapa</b><span class="to">1A · 1C · 2C</span></div>
+      <div class="words"><span>dapur pusat</span><span>gudang</span><span>outlet</span><span>supervisor area</span><span>QA pusat</span><span>kantor pusat</span></div>
+      <p>Untuk pelaksana di 1A, penanggung jawab di 1C, dan pemeriksa di 2C.</p></div>
+    <div class="fr"><div class="top"><b>Kata rem</b><span class="to">Rambu</span></div>
+      <div class="words"><span>belum ada kesimpulan</span><span>tidak menetapkan sumber</span><span>perlu ditindaklanjuti</span><span>belum tersedia</span><span>tidak cukup</span></div>
+      <p>Data ini belum boleh dipakai sebagai penyebab keluhan. Tulis sebagai temuan yang perlu diinvestigasi.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ann">
+  <h2 id="h-ann">Latihan: kalimat asli yang sudah ditandai</h2>
+  <p class="hint">Lima kalimat dari skenario dan lampiran. Label kecil menunjukkan bagian form tujuannya.</p>
+  <div class="ann">
+    <div><p class="from">Soal C</p>
+      <q><mark class="f2">Beberapa outlet<sup>2A Location</sup></mark> melakukan <mark class="f2">pencairan<sup>2B</sup></mark> ayam beku di area persiapan <mark class="f2">pada suhu ruang<sup>2A Evidence</sup></mark> <mark class="f3">karena kapasitas chiller terbatas<sup>3 Korektif · 1B</sup></mark>.</q>
+      <p class="take">Satu kalimat mengisi empat tempat. Penyebabnya (kapasitas chiller) cocok dengan item 1 di Lampiran 1 no. 5.</p></div>
+    <div><p class="from">Lampiran 2 #2</p>
+      <q><mark class="f2">Dua kendaraan tanpa pendingin aktif<sup>2A Problem</sup></mark> digunakan untuk sebagian produk dingin; <mark class="f2">catatan suhu aktual saat muat dan tiba<sup>2C</sup></mark> <mark class="f2">tidak lengkap<sup>2A Problem</sup></mark>.</q>
+      <p class="take">Dua masalah dalam satu bukti: sarana (kendaraan) dan rekaman (catatan suhu).</p></div>
+    <div><p class="from">Lampiran 1 no. 4</p>
+      <q><mark class="f1">Pelatihan<sup>1C</sup></mark> higiene sanitasi tercatat untuk <mark class="f2">38 dari 114<sup>2A Evidence</sup></mark> pekerja operasional; daftar <mark class="f1">kompetensi<sup>1C</sup></mark> pekerja <mark class="f2">belum diperbarui<sup>2A Problem</sup></mark> setelah rotasi.</q>
+      <p class="take">Angka 38 dari 114 dipakai dua kali: bukti di 2A dan dasar menghitung jadwal di 1C.</p></div>
+    <div><p class="from">Lampiran 1 no. 4</p>
+      <q><mark class="f3">Sistem keluhan pelanggan<sup>3 Kesiapan</sup></mark> masih <mark class="f2">terpisah per outlet<sup>2A Problem</sup></mark> dan belum memiliki prosedur <mark class="f3">eskalasi<sup>3 Kesiapan</sup></mark> cepat ke <mark class="f1">QA pusat<sup>Siapa</sup></mark>.</q>
+      <p class="take">Bahan untuk tindak lanjut keluhan lintas outlet yang diminta Soal D untuk Form 3.</p></div>
+    <div><p class="from">Lampiran 1 no. 3</p>
+      <q>Satu titik talenan di salah satu outlet menunjukkan hasil lebih tinggi dibanding titik lain. <mark class="fr">Hasil perlu ditindaklanjuti; tidak menetapkan sumber keluhan<sup>Rambu</sup></mark>.</q>
+      <p class="take">Boleh ditulis sebagai temuan kebersihan talenan. Jangan ditulis sebagai penyebab keluhan.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div id="v-prioritas" hidden>
+
+<section aria-labelledby="h-pr1">
+  <h2 id="h-pr1">Tiga pertanyaan untuk tiap masalah</h2>
+  <p class="hint">Daftar semua masalah dari Lampiran 2, lalu beri tiap masalah nilai 1 sampai 3 untuk tiga pertanyaan ini. Kriteria ini alat bantu dari panduan ini, bukan dari soal.</p>
+  <div class="qs">
+    <div><span class="L">Bahaya</span><q>Apakah langsung mengenai makanan?</q>
+      <ol><li><b>3</b>Suhu atau kontaminasi pada pangan</li><li><b>2</b>Tidak langsung, lewat orang atau pemeriksaan</li><li><b>1</b>Hanya dokumen</li></ol></div>
+    <div><span class="L">Luas</span><q>Berapa banyak lokasi yang kena?</q>
+      <ol><li><b>3</b>Semua outlet, misalnya lewat dapur pusat atau distribusi</li><li><b>2</b>Beberapa outlet</li><li><b>1</b>Satu titik atau sedikit orang</li></ol></div>
+    <div><span class="L">Cepat</span><q>Bisa mulai dibereskan hari ini?</q>
+      <ol><li><b>3</b>Ya, tanpa biaya besar</li><li><b>2</b>Sebagian, sisanya butuh biaya</li><li><b>1</b>Butuh investasi besar dulu</li></ol></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pr2">
+  <h2 id="h-pr2">Urutkan, ambil 4, pilih 1</h2>
+  <p class="hint">Skor sudah terisi dengan usulan saya. Ubah nilainya dan urutan langsung menyesuaikan. Total = Bahaya × 2 + Luas + Cepat, karena keamanan pangan didahulukan. Jika total sama, yang lebih luas di atas.</p>
+  <div class="tools"><button type="button" id="reset">Kembalikan skor usulan</button><span>4 teratas adalah daftar pendek. Nomor 1 adalah fokus Anda.</span></div>
+  <div class="rank" id="rank"></div>
+</section>
+
+<section aria-labelledby="h-pr3">
+  <h2 id="h-pr3">Dari satu masalah ke semua form</h2>
+  <p class="hint">Contoh untuk masalah teratas usulan: pendinginan saus di dapur pusat. Satu masalah ini cukup untuk mengisi satu baris yang lengkap di setiap tabel.</p>
+  <div class="focus">
+    <h3>Fokus: saus matang didinginkan dalam wadah besar tanpa catatan waktu dan suhu</h3>
+    <div class="fl">
+      <div><b>2A</b>Problem: kendali pendinginan tidak memadai. Location: dapur pusat. Evidence: 4 dari 6 batch tanpa catatan.</div>
+      <div><b>2B</b>Prosedur kunci: pendinginan saus dan bumbu matang.</div>
+      <div><b>2C</b>Monitoring: dapur pusat mencatat waktu dan suhu tiap batch. Verifikasi: QA pusat memeriksa catatan. Validasi: uji bahwa wadah dangkal mencapai target suhu.</div>
+      <div><b>3</b>Koreksi: tahan dan nilai batch tanpa catatan. Korektif: wadah dangkal dan SOP pendinginan. Pencegahan: form yang sama untuk semua produk matang.</div>
+      <div><b>1A</b>Program: pengendalian suhu pendinginan di dapur pusat, prioritas tinggi.</div>
+      <div><b>1B</b>Item 3, pendinginan cepat dan wadah dangkal Rp22 juta: jalan.</div>
+      <div><b>1C</b>Briefing pendinginan untuk pekerja dapur pusat, penanggung jawab dapur pusat dan QA pusat.</div>
+    </div>
+  </div>
+  <p class="why" style="margin-top:12px"><b>Mengapa masalah ini di atas:</b> produk dapur pusat dikirim ke 12 outlet, jadi satu kelemahan di sini terbawa ke semua outlet. Koreksinya bisa dimulai hari ini dengan mencatat waktu dan suhu. Tetap jangan menulisnya sebagai penyebab keluhan 3 Desember.</p>
+</section>
+
+</div>
+
+<div id="v-peta" hidden>
+
+<section aria-labelledby="h-loop">
+  <h2 id="h-loop">Tiga form adalah satu siklus</h2>
+  <p class="hint">Tekan kode bagian untuk melihat anatominya.</p>
+  <div class="loop">
+    <div class="node n-plan"><span class="ph">Plan</span><b>Rencanakan</b>
+      <div class="tags"><a href="#b-1a">1A <span>Program</span></a><a href="#b-1b">1B <span>Biaya</span></a><a href="#b-1c">1C <span>Pelatihan</span></a></div></div>
+    <div class="arr a1" aria-hidden="true"><span class="h">→</span></div>
+    <div class="node n-do"><span class="ph">Do</span><b>Kendalikan</b>
+      <div class="tags"><a href="#b-2b">2B <span>Prosedur kunci</span></a></div></div>
+    <div class="arr a4" aria-hidden="true">↑</div>
+    <div class="mid" aria-hidden="true">PDCA</div>
+    <div class="arr a2" aria-hidden="true">↓</div>
+    <div class="node n-act"><span class="ph">Act</span><b>Perbaiki</b>
+      <div class="tags"><a href="#b-3">3 <span>Koreksi dan korektif</span></a></div></div>
+    <div class="arr a3" aria-hidden="true"><span class="h">←</span></div>
+    <div class="node n-check"><span class="start">Mulai mengerjakan dari sini</span><span class="ph">Check</span><b>Pantau dan temukan masalah</b>
+      <div class="tags"><a href="#b-2a">2A <span>PLOR</span></a><a href="#b-2c">2C <span>Monitoring</span></a></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mx">
+  <h2 id="h-mx">Bagian form mana memakai sumber mana</h2>
+  <p class="hint">Tekan sebuah titik untuk membaca apa yang diambil dari sumber itu.</p>
+  <div class="mx-wrap"><table class="mx" id="mx"></table></div>
+  <div class="legend"><span><i style="width:22px;height:22px"></i>Sumber utama</span><span><i style="width:12px;height:12px"></i>Sumber pendukung</span></div>
+  <div id="detail" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-an">
+  <h2 id="h-an">Anatomi tiap bagian</h2>
+  <p class="hint">Di bawah nama kolom tertulis apa yang diisi. Label kuning adalah hal yang mudah terlewat.</p>
+  <div id="anatomy"></div>
+</section>
+
+</div>
+
+<div id="v-penjelasan" hidden>
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp">Penjelasan tiap tabel</h2>
+    <p class="hint">Untuk apa tabel itu, cara mengisinya, materi modul yang bisa dipakai, dan satu contoh isi. Contoh adalah usulan, bukan kunci jawaban. Materi merujuk ke Modul Pengelola Higiene Sanitasi Pangan.</p>
+    <div id="explain"></div>
+  </section>
+</div>
+
+<footer><p>Seluruh nama perusahaan, data, dan kejadian dalam skenario bersifat fiktif.</p></footer>
+</div>
+
+<script>
+const SOURCES = [
+  {id:'soal-a', g:'s',  group:'Soal',       head:'A',     sub:'Info umum',  name:'Soal A'},
+  {id:'soal-c', g:'s',  group:'Soal',       head:'C',     sub:'Kondisi',    name:'Soal C'},
+  {id:'soal-d', g:'s',  group:'Soal',       head:'D',     sub:'Tugas',      name:'Soal D'},
+  {id:'soal-e', g:'s',  group:'Soal',       head:'E',     sub:'Ketentuan',  name:'Soal E'},
+  {id:'l1-2',   g:'l1', group:'Lampiran 1', head:'no. 2', sub:'Alur',       name:'Lampiran 1 no. 2'},
+  {id:'l1-3',   g:'l1', group:'Lampiran 1', head:'no. 3', sub:'Observasi',  name:'Lampiran 1 no. 3'},
+  {id:'l1-4',   g:'l1', group:'Lampiran 1', head:'no. 4', sub:'Personel',   name:'Lampiran 1 no. 4'},
+  {id:'l1-5',   g:'l1', group:'Lampiran 1', head:'no. 5', sub:'Biaya',      name:'Lampiran 1 no. 5'},
+  {id:'l2',     g:'l2', group:'Lampiran 2', head:'PLOR',  sub:'Bukti',      name:'Lampiran 2'}
+];
+const COLOR = {s:'var(--soal)', l1:'var(--l1)', l2:'var(--l2)'};
+
+// src: [teks, sumber utama?]
+const SECTIONS = [
+  {code:'1A', form:1, name:'Program per aspek', what:'Program, standarnya, dan tingkat prioritas.',
+   cols:[['Aspek persyaratan TPP','Area yang diatur: suhu, pengolahan, peralatan, penjamah, hama, air, dokumen'],['Spesifikasi program','Target terukur dan pelaksananya'],['Prioritas','Tinggi, sedang, rendah menurut risiko']],
+   flags:['Kepala form: isi PT Rasa Rantau Nusantara'],
+   src:{'soal-d':['Program wajib mencakup dapur pusat, gudang, kendaraan distribusi, dan 12 outlet.',1],
+        'soal-c':['12 kondisi operasional sebagai bahan memilih aspek.',1],
+        'l1-2':['Alur 11 tahap, untuk melihat aspek mana yang lemah di tiap tahap.'],
+        'l1-3':['Angka pendukung prioritas, misalnya chiller 6–12°C.'],
+        'l1-4':['Kelemahan personel dan dokumentasi.'],
+        'soal-e':['Bedakan kendali dapur pusat, gudang dan distribusi, outlet, supervisor area, dan QA pusat.']}},
+  {code:'1B', form:1, name:'Kebutuhan dan biaya', what:'Daftar belanja perbaikan dan keputusannya.',
+   cols:[['Kebutuhan','Item perbaikan'],['Biaya','Estimasi rupiah'],['Keputusan','Jalan sekarang, bertahap, atau ditunda, dengan alasan risiko']],
+   extra:'<div class="bar" role="img" aria-label="Anggaran 150 juta dari kebutuhan 212 juta rupiah"><i class="a" style="width:70.75%">Anggaran Rp150 jt</i><i class="b" style="width:29.25%">Kurang Rp62 jt</i></div><p class="barcap">Total kebutuhan Rp212 juta untuk 10 item.</p>',
+   flags:['Form 8 baris, item ada 10','Total yang jalan paling banyak Rp150 juta','Item ditunda: tulis pengendalian sementara'],
+   src:{'l1-5':['10 item kebutuhan beserta estimasi biayanya.',1],
+        'soal-a':['Anggaran Rp150 juta untuk 3 bulan pertama.'],
+        'soal-e':['Jika tidak cukup, buat prioritas berbasis risiko dan tahapan.']}},
+  {code:'1C', form:1, name:'Sosialisasi dan pembinaan', what:'Jadwal pelatihan dan briefing.',
+   cols:[['Kegiatan','Pelatihan atau briefing'],['Waktu pelaksanaan','Kapan'],['Penanggung jawab','Siapa']],
+   extra:'<div class="bar" role="img" aria-label="Dari 114 pekerja: 38 sudah terlatih, 36 kuota pelatihan eksternal 3 bulan, 40 lewat briefing internal"><i class="a" style="width:33.3%">38 terlatih</i><i class="c" style="width:31.6%">36 eksternal</i><i class="b" style="width:35.1%">40 briefing internal</i></div><p class="barcap">114 pekerja operasional. Kuota eksternal 12 orang per bulan selama 3 bulan.</p>',
+   flags:['76 belum terlatih, kuota eksternal hanya 36'],
+   src:{'soal-a':['Pelatihan eksternal maksimal 12 orang per bulan. Briefing internal boleh per outlet.',1],
+        'soal-c':['Pelatihan pekerja baru hanya orientasi singkat, evaluasi pemahaman tidak seragam.'],
+        'l1-4':['Baru 38 dari 114 pekerja terlatih, daftar kompetensi belum diperbarui setelah rotasi, 6 pekerja belum menyerahkan bukti cek kesehatan.',1],
+        'l1-5':['Item 8: biaya pelatihan Rp14 juta.']}},
+  {code:'2A', form:2, name:'Tabel PLOR', what:'Daftar ketidaksesuaian, ditulis seperti temuan audit.',
+   cols:[['Problem','Apa yang tidak sesuai'],['Location','Di mana ditemukan'],['Objective evidence','Fakta atau angka'],['Reference','Aturan yang dilanggar']],
+   flags:['Form 5 baris, soal minta minimal 8','Reference dicari sendiri di regulasi','Jangan sebut temuan sebagai penyebab keluhan'],
+   src:{'l2':['10 bukti siap pakai. Kolom Isu menjadi Problem, Lokasi menjadi Location, Bukti objektif menjadi Objective evidence.',1],
+        'l1-3':['Angka untuk mempertajam bukti, misalnya chiller 6–12°C dan produk tiba 10–16°C.'],
+        'l1-4':['Bukti dokumen, misalnya form suhu kendaraan hanya berisi centang.'],
+        'soal-d':['Minimal 8 ketidaksesuaian.'],
+        'soal-e':['Pasal regulasi hanya ditulis jika sudah diperiksa. Temuan tidak boleh disebut sebagai penyebab keluhan konsumen.']}},
+  {code:'2B', form:2, name:'Prosedur kunci penanganan pangan', what:'Daftar SOP inti dari dapur pusat sampai outlet.',
+   extra:'<div class="pills" aria-label="Tahap yang lemah di Lampiran 1 no. 2"><span>Pendinginan</span><span>Distribusi dingin</span><span>Penerimaan outlet</span><span>Pencairan</span><span>Pemasakan akhir</span><span>Saus setelah dibuka</span></div><p class="barcap" style="margin-top:0">Tahap yang lemah menurut Lampiran 1 no. 2. Ini calon prosedur kunci.</p>',
+   flags:['Dua butir yang sudah terisi adalah contoh bawaan form','Daftar lengkap prosedurnya ada di tab Penjelasan, bagian 2B'],
+   src:{'soal-d':['Prosedur harus mencakup dapur pusat sampai pelayanan outlet.'],
+        'l1-2':['11 tahap alur proses sebagai kerangka. Tahap yang lemah menjadi prosedur kunci.',1],
+        'soal-c':['Praktik aktual yang harus diatur oleh prosedur itu.']}},
+  {code:'2C', form:2, name:'Monitoring, verifikasi, validasi', what:'Bukti bahwa prosedur 2B dijalankan dan berhasil.',
+   cols:[['Kegiatan','Monitoring, verifikasi, atau validasi'],['Objek','Apa yang diperiksa'],['Frekuensi','Seberapa sering'],['Rekaman','Form atau laporan buktinya']],
+   extra:'<div class="steps"><div><b>Monitoring</b><span>Pelaksana memeriksa rutin. Contoh: outlet mencatat suhu chiller.</span></div><div><b>Verifikasi</b><span>Pihak lain mengecek ulang. Contoh: supervisor area, QA pusat, uji lab.</span></div><div><b>Validasi</b><span>Bukti caranya efektif. Contoh: wadah dangkal terbukti menurunkan suhu saus.</span></div></div>',
+   flags:['Contoh tandon air adalah bawaan form'],
+   src:{'soal-d':['Rancangan berlaku lintas outlet, jadi format dan frekuensinya seragam.'],
+        'l1-4':['Kelemahan rekaman: hanya 7 dari 12 outlet punya checklist chiller lengkap, kalibrasi termometer tanpa jadwal terpusat.',1],
+        'l1-3':['Objek dan angka yang perlu dipantau.',1],
+        'l1-5':['Item 4 dan 9: termometer, data logger, dan uji laboratorium sebagai sarana.'],
+        'soal-e':['Pembagian peran: outlet memonitor, supervisor area dan QA pusat memverifikasi.']}},
+  {code:'3', form:3, name:'Tabel tindakan', what:'Tiap masalah dari 2A dijawab dengan perbaikannya.',
+   cols:[['Kasus ketidaksesuaian','Salin dari Problem di 2A'],['Koreksi','Bereskan kejadian hari ini'],['Tindakan korektif','Hilangkan akar penyebab'],['Rencana kesiapan inspeksi','Bukti yang siap ditunjukkan']],
+   flags:['Form 5 baris, kasus minimal 8','Pencegahan, pengawasan pusat, dan keluhan tidak punya kolom. Konfirmasi ke trainer'],
+   src:{'l2':['Daftar kasusnya, lewat Form 2A.',1],
+        'soal-d':['Koreksi dan tindakan korektif untuk setiap ketidaksesuaian, ditambah kesiapan inspeksi, pengawasan pusat, dan tindak lanjut keluhan lintas outlet.',1],
+        'soal-e':['Bedakan koreksi, tindakan korektif, dan pencegahan di outlet lain. Tindak lanjut keluhan berupa investigasi, bukan kesimpulan penyebab.'],
+        'l1-4':['Keluhan terpisah per outlet, retained sample tidak konsisten, nomor lot tidak diteruskan.'],
+        'soal-c':['Dua butir terakhir: belum ada sistem keluhan pusat dan penyimpanan sampel makanan tidak seragam.'],
+        'l1-5':['Tindakan korektif yang butuh biaya harus cocok dengan keputusan di 1B.']}}
+];
+// Penjelasan: [untuk apa, cara mengisi, contoh isi per kolom (atau daftar butir untuk 2B)]
+const EXPLAIN = {
+  '1A': ['Menetapkan program higiene sanitasi yang dijalankan di dapur pusat, gudang, kendaraan, dan outlet.',
+         'Satu baris per aspek. Tulis standar yang bisa diukur dan siapa pelaksananya, lalu beri prioritas menurut besar risikonya ke konsumen.',
+         ['Penyimpanan dingin di outlet', 'Suhu chiller dicatat dengan form yang sama di 12 outlet, termometer terkalibrasi. Pelaksana: outlet. Pemeriksa: supervisor area.', 'Tinggi']],
+  '1B': ['Memutuskan perbaikan mana yang dibiayai dengan anggaran Rp150 juta.',
+         'Salin 10 item dari Lampiran 1 no. 5, lalu putuskan tiap item: jalan sekarang, bertahap, atau ditunda. Untuk yang ditunda, tulis pengendalian sementaranya.',
+         ['Termometer tusuk, termometer chiller, data logger, dan kalibrasi awal', 'Rp12.000.000', 'Jalan di bulan 1. Semua pengendalian suhu bergantung pada alat ukur yang andal.']],
+  '1C': ['Merencanakan cara pekerja dan supervisor memahami program.',
+         'Tulis kegiatan, waktu, dan penanggung jawab. Gabungkan pelatihan eksternal (maksimal 12 orang per bulan) dengan briefing internal per outlet.',
+         ['Briefing internal: pencairan ayam dan pemakaian alat berkode warna', 'Bulan 1, di tiap outlet', 'Supervisor area']],
+  '2A': ['Mencatat ketidaksesuaian yang ditemukan beserta buktinya.',
+         'Satu baris per temuan, minimal 8. Ambil dari Lampiran 2, lalu lengkapi Reference dengan persyaratan yang sudah Anda periksa di naskah resmi.',
+         ['Praktik pencairan ayam tidak terkendali', 'Outlet, area persiapan', 'Ayam beku dicairkan pada suhu ruang di beberapa outlet tanpa pencatatan waktu', 'Persyaratan pencairan di regulasi atau SOP merek (periksa naskahnya dulu)']],
+  '2B': ['Menyebutkan prosedur yang wajib ada agar pangan aman dari dapur pusat sampai disajikan.',
+         'Tulis sebagai daftar butir. Ikuti alur proses di Lampiran 1 no. 2 dan dahulukan tahap yang praktiknya lemah.',
+         ['Pendinginan saus dan bumbu matang di dapur pusat', 'Distribusi produk dingin ke outlet', 'Pencairan ayam beku di outlet']],
+  '2C': ['Merancang cara membuktikan prosedur dijalankan dan efektif.',
+         'Untuk tiap kegiatan tulis objek, frekuensi, dan rekamannya. Monitoring oleh pelaksana, verifikasi oleh supervisor area atau QA pusat, validasi membuktikan caranya berhasil.',
+         ['Monitoring', 'Suhu chiller di 12 outlet', 'Tiap shift', 'Form suhu chiller yang seragam']],
+  '3':  ['Menjawab tiap temuan di 2A dengan perbaikan dan bukti yang disiapkan untuk inspeksi.',
+         'Satu baris per temuan. Koreksi membereskan kejadiannya, tindakan korektif menghilangkan penyebabnya. Jangan menyimpulkan penyebab keluhan konsumen.',
+         ['Praktik pencairan ayam tidak terkendali', 'Pindahkan ayam ke chiller dan nilai kelayakan ayam yang sudah telanjur dicairkan', 'Tambah kapasitas chiller di 4 outlet, buat SOP pencairan dengan catatan waktu', 'SOP pencairan, catatan waktu yang terisi, bukti briefing pekerja']]
+};
+// Prosedur kunci: [nama, isi prosedur (dari modul), temuan di kasus]
+const PK_MAIN = [
+  ['Pemilihan dan penerimaan bahan', ['Ukur suhu bahan dingin saat diterima, jangan hanya diraba', 'Catat hasilnya; tolak atau tahan bila suhu tidak sesuai', 'Cek label, kemasan, dan tanggal kedaluwarsa'], 'Gudang dan outlet tidak selalu mengukur suhu saat terima (#3)'],
+  ['Penyimpanan bahan', ['Simpan beku ≤ -18°C, simpan dingin 0–4°C', 'Tertutup dan diberi identitas atau tanggal', 'Di atas rak, minimal 15 cm dari lantai'], 'Chiller outlet 6–12°C (#4); freezer -12 sampai -19°C; sebagian bahan di gudang tanpa label tanggal terima'],
+  ['Pengolahan', ['Thawing di chiller atau air mengalir, bukan di suhu ruang', 'Pisahkan peralatan bahan mentah dan pangan matang', 'Bahan tidak dibiarkan lama di suhu ruang'], 'Ayam dicairkan di suhu ruang (#5), alat dipakai silang (#8), suhu inti tidak dicatat seragam (#6)'],
+  ['Penyimpanan makanan matang', ['Simpan panas di atas 60°C atau dingin di bawah 10°C', 'Waktu tunggu maksimal 4 jam', 'Pemanasan ulang minimal 70°C'], 'Saus matang didinginkan dalam wadah besar tanpa catatan (#1); saus terbuka dipakai lagi tanpa label waktu (#7)'],
+  ['Pengangkutan makanan', ['Kendaraan khusus pangan, tidak bercampur bahan kimia', 'Pertahankan dingin di bawah 10°C atau panas di atas 60°C selama perjalanan', 'Wadah utuh, bersih, tidak terlalu penuh'], '2 kendaraan tanpa pendingin membawa produk dingin, produk tiba 10–16°C (#2)'],
+  ['Penyajian makanan', ['Tiap makanan di wadah terpisah dan tertutup', 'Makanan panas dijaga minimal 63°C', 'Peralatan saji bersih; pegang alat di bagian yang tidak menyentuh makanan atau mulut'], 'Saus dan sambal terbuka tanpa batas waktu pakai (#7)']
+];
+const PK_SUP = [
+  ['Pengendalian air dan kebersihan lingkungan', 'Materi 3', ['Air untuk pengolahan memenuhi syarat kesehatan', 'Tandon dibersihkan dan dicatat', 'Sampah di wadah tertutup dan kedap air'], 'Satu outlet punya tandon tanpa catatan pembersihan'],
+  ['Personal hygiene', 'Materi 5', ['Pekerja sehat dan diperiksa kesehatannya', 'Cuci tangan sebelum bekerja', 'Pakaian kerja dan APD'], '6 pekerja belum menyerahkan bukti cek kesehatan (#9)'],
+  ['Pencucian peralatan dan penyimpanan bahan kimia pembersih', 'Materi 6', ['Cara dan jadwal mencuci alat', 'Bahan kimia pembersih disimpan terpisah dari pangan'], 'Satu talenan dengan hasil usap lebih tinggi; checklist pembersihan jarang diverifikasi'],
+  ['Pengendalian hama', 'Materi 7', ['Inspeksi rutin dan laporannya', 'Tutup titik masuk hama'], '2 outlet tanpa laporan inspeksi hama bulan ini']
+];
+const PK_SYS = [
+  ['Ketertelusuran dan label batch', ['Kode batch dan nomor lot ikut sampai outlet', 'Label waktu buka dan batas pakai'], 'Kode batch tidak konsisten, nomor lot tidak diteruskan (#10)'],
+  ['Penanganan keluhan dan sampel makanan', ['Satu catatan keluhan pusat per tanggal, outlet, menu, batch', 'Eskalasi cepat ke QA pusat', 'Retained sample dengan format seragam'], 'Keluhan dan sampel tersimpan terpisah per outlet (#10)'],
+  ['Kalibrasi alat ukur', ['Jadwal kalibrasi termometer tusuk dan chiller yang terpusat'], 'Termometer tanpa bukti kalibrasi (#4)']
+];
+function pkCard(cls, no, name, items, kasus, tag) {
+  return `<div class="pkc ${cls}"><div class="hd"><span class="no">${no}</span><b>${name}${tag ? ` <small style="font-family:var(--body);font-weight:400;color:var(--muted)">${tag}</small>` : ''}</b></div>
+    <ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>
+    <p class="case"><strong>Di kasus ini</strong>${kasus}</p></div>`;
+}
+function buildProsedurKunci() {
+  return `<div class="pk">
+    <p class="pk-what"><b>Apa itu prosedur kunci?</b> SOP tertulis untuk tahap yang menentukan aman atau tidaknya makanan. Disebut kunci karena kalau tahap ini dilewati atau salah, bahaya bisa lolos sampai ke konsumen. Daftarnya mengikuti materi pelatihan: enam prinsip higiene sanitasi pangan ditambah prosedur pendukung. Dua contoh di form (Pengendalian Air, Prinsip Higiene Sanitasi Pangan – Pengolahan Pangan) memakai pola yang sama.</p>
+    <h5>A. Enam prinsip higiene sanitasi pangan <small>Modul Materi 4, ikuti urutan perjalanan makanan</small></h5>
+    <div class="pk-grid">${PK_MAIN.map((x, i) => pkCard('', i + 1, x[0], x[1], x[2])).join('')}</div>
+    <h5>B. Prosedur pendukung <small>Modul Materi 3, 5, 6, 7</small></h5>
+    <div class="pk-grid">${PK_SUP.map((x, i) => pkCard('sup', 'B' + (i + 1), x[0], x[2], x[3], x[1])).join('')}</div>
+    <h5>C. Prosedur sistem untuk restoran berjaringan <small>Dari kebutuhan kasus (Soal C dan D), tidak ada di modul</small></h5>
+    <div class="pk-grid">${PK_SYS.map((x, i) => pkCard('sys', 'C' + (i + 1), x[0], x[1], x[2])).join('')}</div>
+    <div class="pk-how"><b>Cara menulis di form</b>
+      <span>Satu butir per prosedur, dengan pola nama dari form: <code>Prinsip Higiene Sanitasi Pangan – Penyimpanan Makanan Matang (pendinginan saus di dapur pusat)</code></span>
+      <span>Tidak perlu semua 13 butir. Dahulukan prosedur yang menjawab masalah fokus dan daftar pendek Anda, lalu tambahkan yang lain bila waktu cukup.</span>
+      <span>Angka suhu di atas berasal dari modul pelatihan. Jika ingin menyebut pasal regulasi, periksa naskahnya dulu.</span></div>
+  </div>`;
+}
+// Materi modul yang bisa dimasukkan: [materi, poin, dipakai untuk]
+const MATERI = {
+  '1A': [['Materi 4 · Prinsip 1–6', 'Penerimaan, penyimpanan bahan, pengolahan, penyimpanan matang, pengangkutan, penyajian', 'Enam baris aspek utama'],
+         ['Materi 3, 5, 6, 7', 'Air dan lingkungan, personal hygiene, pencucian alat, pengendalian hama', 'Baris aspek pendukung'],
+         ['Materi 4 · Prinsip 2', 'Simpan dingin 0–4°C, simpan beku ≤ -18°C', 'Angka target di kolom Spesifikasi']],
+  '1B': [['Materi 4 · Prinsip 2 dan 5', 'Suhu simpan dingin 0–4°C; suhu dingin di bawah 10°C selama perjalanan', 'Alasan memprioritaskan chiller dan rantai dingin'],
+         ['Materi 2', 'Bahaya biologi: bakteri tumbuh bila suhu tidak terkendali', 'Alasan risiko di kolom Keputusan'],
+         ['Materi 7', 'Pencegahan dengan menutup akses masuk hama', 'Alasan item lantai, drainase, titik masuk hama']],
+  '1C': [['Materi 1 dan 2', 'Dasar keamanan pangan; bahaya biologi, kimia, fisik, alergen', 'Materi orientasi untuk semua pekerja'],
+         ['Materi 4 · Prinsip 3', 'Thawing di chiller atau air mengalir; alat mentah dan matang dipisah', 'Briefing di outlet'],
+         ['Materi 5', 'Cuci tangan, pekerja sakit tidak masuk dapur, medical check up minimal 1 tahun sekali', 'Briefing untuk semua pekerja'],
+         ['Materi 6', 'Tahapan pencucian alat; bahan kimia pembersih disimpan terpisah dan berlabel', 'Briefing petugas kebersihan dan dapur']],
+  '2A': [['Materi 4 · Prinsip 1', 'Ukur dan catat suhu saat bahan diterima', 'Pembanding untuk penerimaan tanpa cek suhu (#3)'],
+         ['Materi 4 · Prinsip 2', 'Simpan dingin 0–4°C', 'Pembanding untuk chiller 6–12°C (#4)'],
+         ['Materi 4 · Prinsip 3', 'Thawing bukan di suhu ruang; pisahkan alat mentah dan matang', 'Pembanding untuk #5 dan #8'],
+         ['Materi 4 · Prinsip 5', 'Dingin di bawah 10°C selama perjalanan', 'Pembanding untuk produk tiba 10–16°C (#2)'],
+         ['Materi 5', 'Pekerja dengan penyakit menular tidak boleh masuk dapur; cek kesehatan rutin', 'Pembanding untuk #9']],
+  '2C': [['Materi 4 · Prinsip 1', 'Catat suhu saat penerimaan', 'Rekaman monitoring penerimaan'],
+         ['Materi 4 · Prinsip 4', 'Waktu tunggu maksimal 4 jam; pemanasan ulang minimal 70°C', 'Objek monitoring makanan matang'],
+         ['Materi 6', 'Cek hasil cuci: dilihat, diraba, dicium', 'Monitoring kebersihan alat; uji usap sebagai verifikasi'],
+         ['Materi 7', 'Pemantauan rutin hama dan evaluasi efektivitas program', 'Monitoring dan verifikasi hama'],
+         ['Materi 3', 'Air memenuhi standar mutu (E. coli negatif)', 'Verifikasi dengan uji laboratorium air']],
+  '3':  [['Materi 4 · Prinsip 1', 'Tolak atau tahan produk bila suhu tidak sesuai', 'Koreksi untuk produk dingin yang tiba hangat'],
+         ['Materi 4 · Prinsip 3', 'Thawing di chiller atau air mengalir', 'Koreksi untuk pencairan ayam'],
+         ['Materi 5', 'Pekerja sakit tidak masuk area produksi', 'Koreksi untuk pekerja tanpa bukti cek kesehatan'],
+         ['Materi 6', 'Cuci ulang alat yang gagal dicek', 'Koreksi untuk talenan dengan hasil usap tinggi'],
+         ['Materi 7', 'Hilangkan makanan, air, dan sarang hama, bukan hanya membasmi', 'Tindakan korektif untuk hama']]
+};
+function buildMateri(code) {
+  return `<div class="mat"><b>Materi modul yang bisa dimasukkan</b><ul>` +
+    MATERI[code].map(m => `<li><span class="mc">${m[0]}</span><span>${m[1]}<br><span class="use">${m[2]}</span></span></li>`).join('') +
+    `</ul></div>`;
+}
+const FORM_NAMES = {1:'Rencana penerapan program', 2:'Pengendalian, monitoring, verifikasi, dan validasi', 3:'Tindakan korektif dan peningkatan berkelanjutan'};
+const anchor = code => 'b-' + code.toLowerCase();
+
+/* ---------- Matriks ---------- */
+const mx = document.getElementById('mx');
+const detail = document.getElementById('detail');
+
+function buildMatrix() {
+  const groups = [];
+  SOURCES.forEach(s => {
+    const last = groups[groups.length - 1];
+    if (last && last.name === s.group) last.n++; else groups.push({name: s.group, n: 1, g: s.g});
+  });
+  let html = '<thead><tr><th class="row"></th>' +
+    groups.map(g => `<th class="${g.g}" colspan="${g.n}">${g.name}</th>`).join('') + '</tr><tr><th class="row"></th>' +
+    SOURCES.map(s => `<th class="${s.g}">${s.head}<small>${s.sub}</small></th>`).join('') + '</tr></thead><tbody>';
+  SECTIONS.forEach(sec => {
+    html += `<tr><th class="row" scope="row"><a href="#${anchor(sec.code)}"><span class="code">${sec.code}</span>${sec.name}</a></th>`;
+    SOURCES.forEach(s => {
+      const hit = sec.src[s.id];
+      html += hit
+        ? `<td><button type="button" class="${hit[1] ? 'main' : ''}" style="--c:${COLOR[s.g]}" data-sec="${sec.code}" data-src="${s.id}" aria-pressed="false" aria-label="${sec.code} memakai ${s.name}"><i></i></button></td>`
+        : '<td></td>';
+    });
+    html += '</tr>';
+  });
+  mx.innerHTML = html + '</tbody>';
+}
+
+function select(secCode, srcId) {
+  const sec = SECTIONS.find(x => x.code === secCode);
+  const src = SOURCES.find(x => x.id === srcId);
+  mx.querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.sec === secCode && b.dataset.src === srcId)));
+  detail.innerHTML =
+    `<div class="pair"><span class="code">${sec.code}</span>${sec.name}<span aria-hidden="true">←</span><span class="chip ${src.g}">${src.name}</span>${sec.src[srcId][1] ? '<span class="chip" style="border:1px solid var(--line)">sumber utama</span>' : ''}</div>` +
+    `<p>${sec.src[srcId][0]}</p>`;
+}
+
+mx.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) select(b.dataset.sec, b.dataset.src);
+});
+
+/* ---------- Anatomi ---------- */
+function buildAnatomy() {
+  let html = '';
+  [1, 2, 3].forEach(f => {
+    html += `<div class="form-h"><span class="num">Form ${f}</span><h3>${FORM_NAMES[f]}</h3></div><div class="cards">`;
+    SECTIONS.filter(s => s.form === f).forEach(sec => {
+      const mock = sec.cols ? '<div class="mock">' + sec.cols.map(c => `<div><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join('') + '</div>' : '';
+      const chips = SOURCES.filter(s => sec.src[s.id]).map(s => `<span class="chip ${s.g}">${s.name}</span>`).join('');
+      html += `<article class="card" id="${anchor(sec.code)}">
+        <h4><span class="code">${sec.code}</span>${sec.name}<em>${sec.what}</em></h4>
+        ${mock}${sec.extra || ''}
+        <div class="flags">${sec.flags.map(x => `<span>${x}</span>`).join('')}</div>
+        <div class="tags" style="gap:6px">${chips}</div>
+      </article>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('anatomy').innerHTML = html;
+}
+
+function buildExplain() {
+  let html = '';
+  [1, 2, 3].forEach(f => {
+    html += `<div class="form-h"><span class="num">Form ${f}</span><h3>${FORM_NAMES[f]}</h3></div><div class="cards">`;
+    SECTIONS.filter(s => s.form === f).forEach(sec => {
+      const [why, how, ex] = EXPLAIN[sec.code];
+      const example = sec.code === '2B' ? buildProsedurKunci() : sec.cols
+        ? '<div class="mock filled">' + sec.cols.map((c, i) => `<div><strong>${c[0]}</strong><span>${ex[i]}</span></div>`).join('') + '</div>'
+        : '<ul class="exlist">' + ex.map(x => `<li>${x}</li>`).join('') + '</ul>';
+      html += `<article class="card">
+        <h4><span class="code">${sec.code}</span>${sec.name}</h4>
+        <div class="exp"><div><b>Untuk apa</b>${why}</div><div><b>Cara mengisi</b>${how}</div></div>
+        ${sec.code === '2B' ? '' : buildMateri(sec.code)}
+        ${sec.code === '2B' ? '' : `<p class="exlabel">Contoh ${sec.cols ? 'satu baris' : 'butir'}</p>`}
+        ${example}
+      </article>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('explain').innerHTML = html;
+}
+
+const viewLinks = document.querySelectorAll('.views a');
+const VIEWS = ['mulai', 'ringkasan', 'kata-kunci', 'prioritas', 'peta', 'penjelasan'];
+function showView(name) {
+  VIEWS.forEach(v => { document.getElementById('v-' + v).hidden = v !== name; });
+  viewLinks.forEach(a => a.dataset.view === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+const viewFromHash = () => {
+  const h = location.hash.slice(1);
+  if (h === 'peta' || h.startsWith('b-')) return 'peta';
+  return VIEWS.includes(h) ? h : 'mulai';
+};
+function jumpToHash() {
+  const el = location.hash.startsWith('#b-') && document.getElementById(location.hash.slice(1));
+  if (el) el.scrollIntoView();
+}
+
+// Lampiran 1 no. 5, dalam juta rupiah
+const NEEDS = [
+  ['Chiller untuk 4 outlet prioritas', 48], ['Dua kendaraan boks berpendingin', 55],
+  ['Pendinginan cepat dan wadah dangkal dapur pusat', 22], ['Termometer, data logger, kalibrasi awal', 12],
+  ['Fasilitas cuci tangan, sink, area persiapan', 16], ['Lantai, drainase, titik masuk hama', 18],
+  ['Pengendalian hama terpadu', 9], ['Pelatihan dan evaluasi kompetensi', 14],
+  ['Uji lab air, usap permukaan, sampel pangan', 10], ['Label batch, form digital suhu, dashboard keluhan', 8]
+];
+// Lampiran 2: [nomor, masalah, lokasi, bahaya, luas, cepat] (skor usulan)
+const PROBLEMS = [
+  [1, 'Pendinginan saus tanpa catatan waktu dan suhu', 'Dapur pusat', 3, 3, 2],
+  [2, 'Kendaraan tanpa pendingin membawa produk dingin', 'Distribusi', 3, 3, 1],
+  [3, 'Penerimaan outlet tidak memeriksa suhu', 'Penerimaan outlet', 2, 3, 3],
+  [4, 'Chiller 6–12°C, termometer tanpa kalibrasi', 'Chiller outlet', 3, 2, 2],
+  [5, 'Ayam beku dicairkan di suhu ruang', 'Area persiapan outlet', 3, 2, 3],
+  [6, 'Suhu inti ayam tidak dicatat seragam', 'Pemasakan outlet', 3, 2, 3],
+  [7, 'Saus terbuka dipakai lagi tanpa label waktu', 'Penyimpanan saus outlet', 2, 3, 3],
+  [8, 'Alat mentah dan siap santap dipakai silang', 'Area persiapan outlet', 3, 2, 3],
+  [9, 'Enam pekerja tanpa bukti cek kesehatan', 'Pengawasan personel', 2, 1, 3],
+  [10, 'Keluhan, sampel, dan lot tersimpan terpisah', 'QA pusat dan outlet', 1, 3, 2]
+];
+const CRIT = ['Bahaya', 'Luas', 'Cepat'];
+let scores = {};
+const defaults = () => Object.fromEntries(PROBLEMS.map(p => [p[0], [p[3], p[4], p[5]]]));
+const total = sc => sc[0] * 2 + sc[1] + sc[2];
+
+function buildRank() {
+  const order = PROBLEMS.map(p => p[0]).sort((a, b) =>
+    total(scores[b]) - total(scores[a]) || scores[b][1] - scores[a][1] || a - b);
+  const byNo = Object.fromEntries(PROBLEMS.map(p => [p[0], p]));
+  document.getElementById('rank').innerHTML = order.map((no, i) => {
+    const p = byNo[no], sc = scores[no];
+    const cls = i === 0 ? 'top short' : i < 4 ? 'short' : '';
+    const tag = i === 0 ? '<span class="tag">Fokus</span>' : i < 4 ? '<span class="tag">Daftar pendek</span>' : '';
+    const sets = CRIT.map((c, k) => `<fieldset><legend>${c}</legend><div class="opts">` +
+      [1, 2, 3].map(v => `<button type="button" data-no="${no}" data-k="${k}" data-v="${v}" aria-pressed="${sc[k] === v}" aria-label="${c} ${v} untuk bukti ${no}">${v}</button>`).join('') +
+      '</div></fieldset>').join('');
+    return `<div class="prow ${cls}"><span class="pos">${i + 1}</span><div class="nm"><b>${p[1]}${tag}</b><span>Lampiran 2 #${no} · ${p[2]}</span></div><div class="sc">${sets}</div><div class="tot">${total(sc)}<small>dari 12</small></div></div>`;
+  }).join('');
+}
+document.getElementById('rank').addEventListener('click', e => {
+  const b = e.target.closest('button[data-no]');
+  if (!b) return;
+  scores[b.dataset.no][+b.dataset.k] = +b.dataset.v;
+  buildRank();
+});
+document.getElementById('reset').addEventListener('click', () => { scores = defaults(); buildRank(); });
+const checkBoxes = [...document.querySelectorAll('#checks input')];
+function countChecks() {
+  document.getElementById('checkcount').textContent = checkBoxes.filter(c => c.checked).length + ' dari ' + checkBoxes.length;
+}
+document.getElementById('checks').addEventListener('change', countChecks);
+window.claude?.hot?.snapshot?.(() => ({ scores, checks: checkBoxes.filter(c => c.checked).map(c => c.id) }));
+function startRank(d) {
+  scores = (d && d.scores) || defaults();
+  buildRank();
+  (d && d.checks || []).forEach(id => { const c = document.getElementById(id); if (c) c.checked = true; });
+  countChecks();
+}
+
+function buildMoney() {
+  const max = Math.max(...NEEDS.map(n => n[1]));
+  const total = NEEDS.reduce((a, n) => a + n[1], 0);
+  document.getElementById('money').innerHTML =
+    NEEDS.map((n, i) => `<div class="mrow"><span>${i + 1}. ${n[0]}</span><span class="track"><i style="width:${n[1] / max * 100}%"></i></span><span class="amt">Rp${n[1]} jt</span></div>`).join('') +
+    `<div class="mtotal"><span>Total kebutuhan Rp${total} jt</span><span>Anggaran Rp150 jt</span><span class="gap">Kurang Rp${total - 150} jt</span></div>`;
+}
+viewLinks.forEach(a => a.addEventListener('click', () => { showView(a.dataset.view); scrollTo(0, 0); }));
+addEventListener('hashchange', () => { showView(viewFromHash()); jumpToHash(); });
+
+buildMatrix();
+buildAnatomy();
+buildExplain();
+buildMoney();
+window.claude?.hot?.ready ? window.claude.hot.ready(startRank) : startRank(window.claude?.hot?.data);
+showView(viewFromHash());
+select('2A', 'l2');
+</script>
+</body>
+</html>
