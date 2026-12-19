@@ -289,35 +289,36 @@ mark sup{font-size:11px;font-weight:700;color:var(--k);margin-left:3px;font-fami
 .mat .use::before{content:"→ "}
 @media (max-width:700px){.mat li{grid-template-columns:1fr;gap:3px}}
 /* ---------- Mulai di sini ---------- */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;counter-reset:q}
-.ladder li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;counter-increment:q}
-.ladder li::before{content:counter(q);grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--display);font-weight:700;font-size:1.05rem}
-.ladder .qq{font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.3;color:var(--ink);align-self:center}
-.ladder .col{grid-column:3;grid-row:1;justify-self:end;align-self:center;background:var(--accent);color:var(--surface);font-weight:700;font-size:14px;border-radius:8px;padding:4px 10px;white-space:nowrap}
-.ladder .ex{grid-column:2/4;background:var(--bg);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.5;color:var(--ink)}
-.ladder .ex::before{content:"Contoh: ";font-weight:700;color:var(--accent)}
-.ladder li:nth-child(5),.ladder li:nth-child(6){border-color:var(--warn)}
-.ladder li:nth-child(5)::after,.ladder li:nth-child(6)::after{content:"Sering tertukar";grid-column:2/4;font-size:13px;font-weight:700;color:var(--warn)}
-.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
-.time>div{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start}
-.time b{font-family:var(--display);font-size:1.8rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
-.time span{font-family:var(--display);font-size:1.05rem;font-weight:700;color:var(--ink)}
-.time small{font-size:15px;color:var(--ink);line-height:1.45}
-.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:16px}
-.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.gloss dt{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--accent)}
-.gloss dd{margin:4px 0 0;color:var(--ink);font-size:16px;line-height:1.5}
+.ladder{list-style:none;margin:0;padding:0 18px 4px;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;display:grid;gap:0;counter-reset:q}
+.ladder li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.3fr) 120px;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:q}
+.ladder li::before{content:counter(q);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--display);font-weight:700}
+.ladder .qq{font-weight:700}
+.ladder .ex{color:var(--muted);font-size:15px}
+.ladder .col{justify-self:end;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:7px;padding:3px 9px;text-align:right}
+.ladder-head{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.3fr) 120px;gap:12px;font-size:13px;color:var(--muted);font-weight:700;margin-top:16px;padding:12px 18px 8px;border-bottom:2px solid var(--line);background:var(--surface);border:1px solid var(--line);border-bottom:2px solid var(--line);border-radius:16px 16px 0 0}
+.ladder-head span:last-child{text-align:right}
+.time{display:flex;margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.time>div{padding:10px;border-right:1px solid var(--line);display:grid;gap:2px;align-content:start;min-width:0}
+.time>div:last-child{border-right:0}
+.time b{font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.time span{font-size:14px;font-weight:700}
+.time small{font-size:13px;color:var(--muted)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-top:16px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.gloss dt{font-family:var(--display);font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
 .checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
-.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:16px;line-height:1.45}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px}
 .checks input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:1px 0 0}
 .checks input:checked+span{color:var(--muted);text-decoration:line-through}
 .checks .tg2{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
 #checkcount{font-weight:700;color:var(--accent)}
 @media (max-width:760px){
-  .ladder li{grid-template-columns:36px minmax(0,1fr)}
-  .ladder .col{grid-column:2;grid-row:auto;justify-self:start}
-  .ladder .ex{grid-column:1/-1}
-  .ladder li:nth-child(5)::after,.ladder li:nth-child(6)::after{grid-column:1/-1}
+  .ladder{border-top:1px solid var(--line);border-radius:16px;margin-top:16px}
+  .ladder li{grid-template-columns:40px minmax(0,1fr)}
+  .ladder .ex,.ladder .col{grid-column:2;justify-self:start;text-align:left}
+  .ladder-head{display:none}
+  .time{flex-direction:column}.time>div{flex:none!important;border-right:0;border-bottom:1px solid var(--line)}
 }
 footer{margin-top:36px;color:var(--muted);font-size:14px}
 
@@ -350,8 +351,9 @@ footer{margin-top:36px;color:var(--muted);font-size:14px}
 
 <section aria-labelledby="h-m1">
   <h2 id="h-m1">Satu masalah, sepuluh pertanyaan</h2>
-  <p class="hint">Ini kerangka berpikirnya. Ambil satu masalah, jawab sepuluh pertanyaan ini berurutan, dan setiap jawaban langsung menjadi isi satu kolom form. Ulangi untuk masalah berikutnya. Contoh di bawah memakai temuan pencairan ayam (Lampiran 2 #5).</p>
-    <ol class="ladder">
+  <p class="hint">Ini kerangka berpikirnya. Ambil satu masalah, jawab sepuluh pertanyaan ini berurutan, dan setiap jawaban langsung menjadi isi satu kolom form. Ulangi untuk masalah berikutnya.</p>
+  <div class="ladder-head" aria-hidden="true"><span></span><span>Tanyakan</span><span>Contoh: pencairan ayam (Lampiran 2 #5)</span><span>Masuk ke</span></div>
+  <ol class="ladder">
     <li><span class="qq">Apa yang salah?</span><span class="ex">Ayam beku dicairkan di suhu ruang</span><span class="col">2A Problem · 3 Kasus</span></li>
     <li><span class="qq">Di mana terjadinya?</span><span class="ex">Area persiapan, beberapa outlet</span><span class="col">2A Location</span></li>
     <li><span class="qq">Apa buktinya?</span><span class="ex">Dicairkan di suhu ruang, waktu tidak dicatat</span><span class="col">2A Evidence</span></li>
@@ -363,7 +365,7 @@ footer{margin-top:36px;color:var(--muted);font-size:14px}
     <li><span class="qq">Siapa, kapan, berapa biayanya?</span><span class="ex">Chiller 4 outlet Rp48 juta; briefing thawing bulan 1 oleh supervisor area</span><span class="col">1A · 1B · 1C</span></li>
     <li><span class="qq">Apa yang ditunjukkan ke pemeriksa?</span><span class="ex">SOP thawing, catatan waktu terisi, daftar hadir briefing</span><span class="col">3 Kesiapan inspeksi</span></li>
   </ol>
-  <p class="hint" style="margin-top:10px">Contoh isian adalah usulan, bukan kunci jawaban. Pertanyaan 5 membereskan kejadiannya, pertanyaan 6 menghilangkan penyebabnya.</p>
+  <p class="hint" style="margin-top:10px">Contoh isian adalah usulan, bukan kunci jawaban. Pertanyaan 5 dan 6 sering tertukar: 5 membereskan kejadiannya, 6 menghilangkan penyebabnya.</p>
 </section>
 
 <section aria-labelledby="h-m2">
